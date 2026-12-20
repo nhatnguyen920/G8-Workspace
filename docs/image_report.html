@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+
+<html data-theme="light" lang="vi"><head>
+<meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>DeepWeeds — Phân loại ảnh cỏ dại với ResNet50 — G8 Workspace</title><meta content="Báo cáo bài tập lớn dữ liệu ảnh: EDA, chuẩn bị dữ liệu, so sánh ResNet50 đóng băng và fine-tune nhẹ, class weight, augmentation và độ bền theo phiên chụp trên DeepWeeds." name="description"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--bg:#f5f7fa;--paper:#fff;--ink:#14263b;--muted:#526477;--line:#dce4ed;--blue:#003366;--link:#125b94;--soft:#edf3f9;--code:#f2f5f8;--yellow:#f3ce64;--side:272px}
+[data-theme=dark]{--bg:#101a25;--paper:#172431;--ink:#e4edf5;--muted:#acbecf;--line:#34495b;--blue:#86b9e6;--link:#9ac8ef;--soft:#1e3347;--code:#0e1b27;--yellow:#dfbd64}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 'Plus Jakarta Sans',system-ui,sans-serif}a{color:var(--link);text-underline-offset:3px}button,summary{font:inherit}button,a,summary{touch-action:manipulation}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--yellow);outline-offset:4px}
+.skip{position:fixed;top:-90px;left:10px;z-index:20;padding:10px;background:var(--paper)}.skip:focus{top:10px}
+.sidebar{position:fixed;inset:0 auto 0 0;width:var(--side);background:var(--paper);border-right:1px solid var(--line);padding:25px 20px;display:flex;flex-direction:column;z-index:10}.brand{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding-bottom:20px}.brand-icon{width:44px;height:44px;background:var(--blue);color:var(--paper);display:grid;place-items:center;font-size:19px;font-weight:800;border-radius:9px}.brand b{display:block}.brand small{display:block;font-size:12px;color:var(--muted)}.workspace-nav{display:flex;flex-wrap:wrap;gap:5px;margin:16px 0}.workspace-nav a{font-size:13px;padding:5px 9px;text-decoration:none;border-radius:5px}.workspace-nav a[aria-current]{background:var(--soft);font-weight:700}.toc-title{font-size:13px;letter-spacing:.09em;text-transform:uppercase;margin:12px 0 8px;color:var(--muted)}.toc{flex:1;min-height:0;overflow:auto;padding-right:4px}.toc a{display:block;font-size:13px;line-height:1.55;text-decoration:none;padding:7px 9px;border-left:2px solid transparent}.toc a.sub{padding-left:18px;font-size:12px}.toc a.active{border-color:var(--blue);background:var(--soft);font-weight:700}.sidebar-tools{padding-top:15px;border-top:1px solid var(--line);display:flex;gap:10px;align-items:center;margin-top:15px}.theme-button{font-size:13px;cursor:pointer;padding:7px 10px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink)}.language-link{font-size:14px;font-weight:700}
+main{margin-left:var(--side);padding:30px 5vw 70px;min-width:0;max-width:1550px}.mobile-bar{display:none}.univ-banner{display:flex;align-items:center;gap:18px;border-bottom:1px solid var(--line);padding-bottom:24px}.univ-banner img{width:65px;height:65px;object-fit:contain}.univ-banner strong{font-size:16px}.univ-banner p{margin:3px 0;color:var(--muted);font-size:13px}.hero{padding:45px 0 25px}.eyebrow{font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--blue);text-transform:uppercase}.hero h1{font-size:clamp(29px,3vw,44px);line-height:1.25;max-width:950px;letter-spacing:-.025em;margin:14px 0 18px}.hero .intro{font-size:18px;max-width:900px;color:var(--muted)}.actions{display:flex;flex-wrap:wrap;gap:9px;margin:22px 0}.actions a{border:1px solid var(--line);padding:9px 14px;border-radius:6px;text-decoration:none;font-size:14px;font-weight:600;background:var(--paper)}.actions a.primary{background:var(--blue);color:var(--paper);border-color:var(--blue)}.metrics{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:25px 0 10px}.metric{padding:18px 16px 18px 0}.metric+.metric{padding-left:18px;border-left:1px solid var(--line)}.metric strong{display:block;font-size:27px;color:var(--blue);line-height:1.4}.metric span{font-size:13px;color:var(--muted)}.read-guide{border-left:3px solid var(--blue);padding-left:16px;color:var(--muted);font-size:15px;margin:22px 0}
+.report-section{padding:24px 0;border-bottom:1px solid var(--line)}.report-section>h2,.notebook-markdown h2{font-size:27px;line-height:1.4;margin:25px 0 18px;color:var(--blue)}.notebook-markdown h3{font-size:22px;line-height:1.45;margin:35px 0 18px}.notebook-markdown h4{font-size:19px;margin:30px 0 14px;line-height:1.5}.notebook-markdown p{margin:12px 0}.notebook-markdown li{margin:7px 0}.notebook-markdown ul,.notebook-markdown ol{padding-left:25px}.interpretation{border-left:3px solid var(--blue);padding:5px 0 5px 20px;margin:20px 0 30px}.interpretation>p:first-child{font-size:18px}.math{overflow-x:auto;overflow-y:hidden;padding:9px 0;max-width:100%}code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.85em;overflow-wrap:anywhere;background:var(--soft);border-radius:3px;padding:2px 5px}pre code{background:none;padding:0;overflow-wrap:normal}pre{max-width:100%;overflow:auto;font:14px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:4}
+.code-block{margin:18px 0;border:1px solid var(--line);border-radius:7px;background:var(--paper)}summary{cursor:pointer;list-style:none;font-size:14px;font-weight:650;padding:11px 13px;color:var(--ink)}summary::-webkit-details-marker{display:none}summary::before{content:'▸';display:inline-block;width:20px;color:var(--blue)}details[open]>summary::before{content:'▾'}.code-block[open]>summary{border-bottom:1px solid var(--line)}.code-block summary small{float:right;color:var(--muted);font-size:12px;font-weight:400}.code-body{position:relative;padding:12px 16px;background:var(--code);border-radius:0 0 7px 7px}.code-body pre{max-height:600px;margin:0;padding:26px 0 10px}.copy-code{position:absolute;right:12px;top:8px;border:1px solid var(--line);color:var(--muted);background:var(--paper);padding:4px 9px;border-radius:4px;cursor:pointer;font-size:12px}.cell-output{margin-bottom:24px;min-width:0}.cell-output .output-label{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:12px 0}.cell-output p{margin:12px 0}.cell-output details:not(.code-block){border-left:2px solid var(--line);margin:10px 0;padding-left:8px}.cell-output details>pre{padding:10px;white-space:pre-wrap!important}.cell-output h4{font-size:17px;margin-top:22px}.table-scroll{max-width:100%;overflow:auto;max-height:560px;margin:18px 0;border:1px solid var(--line);border-radius:5px}table{border-collapse:collapse;width:100%;font-size:13px;line-height:1.65;background:var(--paper)}th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;max-width:650px;min-width:85px}th{background:var(--soft);font-weight:700}thead th{position:static}thead tr:only-child th{position:sticky;top:0;z-index:1}tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}.console{padding:14px 16px;background:var(--code);border-left:2px solid var(--line);white-space:pre-wrap;font-size:13px;overflow-wrap:anywhere}.chart{margin:24px 0;max-width:100%;padding:12px;background:#fff;border:1px solid var(--line);border-radius:5px}.chart img{display:block;width:100%;height:auto}.chart figcaption{font-size:13px;line-height:1.6;color:#475569;margin-top:10px}.chart a{display:block}.outputs-collapsed-note{font-size:13px;color:var(--muted)}mark{background:#fff0a1;color:#202d39;padding:1px 2px}.report-footer{padding:30px 0;font-size:13px;color:var(--muted)}.footer-downloads{display:flex;flex-wrap:wrap;gap:12px}.highlight .k,.highlight .kn,.highlight .kd{color:#9349a0}.highlight .s,.highlight .s1,.highlight .s2{color:#16634d}.highlight .c,.highlight .c1{color:#6c7784}.highlight .nf,.highlight .nb{color:#145d9b}.highlight .mi,.highlight .mf{color:#97521d}[data-theme=dark] .highlight .k,[data-theme=dark] .highlight .kn{color:#e7a9f0}[data-theme=dark] .highlight .s,[data-theme=dark] .highlight .s1,[data-theme=dark] .highlight .s2{color:#8fd5b4}[data-theme=dark] .highlight .nb,[data-theme=dark] .highlight .nf{color:#91c9fa}
+@media(min-width:1600px){main{padding-left:75px;padding-right:75px}}@media(max-width:1050px){:root{--side:235px}.sidebar{padding:20px 13px}main{padding-left:28px;padding-right:28px}.hero h1{font-size:34px}}@media(max-width:800px){.sidebar{display:none}main{margin:0;padding:18px 18px 50px}.mobile-bar{display:flex;gap:12px;align-items:center;justify-content:space-between;padding-bottom:16px}.mobile-toc{display:block!important;border:1px solid var(--line);padding:4px 8px;margin-bottom:20px}.mobile-toc nav{max-height:320px;overflow:auto}.mobile-toc a{display:block;padding:6px;font-size:14px}.univ-banner img{width:45px;height:45px}.univ-banner strong{font-size:14px}.univ-banner p{font-size:12px}.hero{padding-top:27px}.hero h1{font-size:29px}.hero .intro{font-size:16px}.metrics{grid-template-columns:repeat(2,1fr)}.metric:nth-child(3){border-left:0;padding-left:0}.metric:nth-child(n+3){border-top:1px solid var(--line)}.metric strong{font-size:23px}.notebook-markdown h2{font-size:24px}.notebook-markdown h3{font-size:21px}.notebook-markdown h4{font-size:18px}body{font-size:16px}.interpretation{padding-left:12px}.chart{padding:5px}th,td{padding:8px;min-width:80px}.table-scroll{max-height:450px}.code-block summary small{float:none;display:block;padding-left:20px}.math{font-size:14px}}.mobile-toc{display:none}
+@media print{.sidebar,.mobile-bar,.mobile-toc,.code-block,.actions,.copy-code{display:none!important}main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white;color:black}.chart{break-inside:avoid}.table-scroll{max-height:none;overflow:visible}a{color:inherit}.report-section{break-before:auto}.metrics{break-inside:avoid}}
+
+    :root {
+      /* Bảng màu HCMUT cố định */
+      --hcmut-blue: #003366;
+      --hcmut-gold: #fbc02d;
+
+      /* DARK THEME (Mặc định) */
+      --bg-app: #04101a;
+      --bg-sidebar: #071726;
+      --text-primary: #ffffff;
+      --text-secondary: rgba(255, 255, 255, 0.6);
+      --text-tertiary: rgba(255, 255, 255, 0.4);
+      --border-light: rgba(255, 255, 255, 0.05);
+      --border-medium: rgba(255, 255, 255, 0.1);
+      --bg-card: rgba(255, 255, 255, 0.02);
+      --bg-card-hover: rgba(255, 255, 255, 0.04);
+      --bg-hover: rgba(255, 255, 255, 0.05);
+
+      /* Accent Dark */
+      --accent-main: #fbc02d;
+      /* Gold */
+      --accent-bg: rgba(251, 192, 45, 0.1);
+      --accent-text: #071726;
+      /* Chữ trên nền vàng */
+      --shadow-card: none;
+    }
+
+    [data-theme="light"] {
+      /* LIGHT THEME */
+      --bg-app: #f4f7f9;
+      --bg-sidebar: #ffffff;
+      --text-primary: #0f172a;
+      /* Slate 900 */
+      --text-secondary: #475569;
+      /* Slate 600 */
+      --text-tertiary: #94a3b8;
+      /* Slate 400 */
+      --border-light: #e2e8f0;
+      --border-medium: #cbd5e1;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f8fafc;
+      --bg-hover: #f1f5f9;
+
+      /* Accent Light - Dùng màu Xanh Bách Khoa làm chủ đạo để dễ đọc */
+      --accent-main: #003366;
+      --accent-bg: rgba(0, 51, 102, 0.08);
+      --accent-text: #ffffff;
+      /* Chữ trên nền xanh */
+      --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.03);
+    }
+    .sidebar {
+      width: 280px;
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border-light);
+      padding: 32px 24px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 32px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .sidebar-avatar {
+      width: 48px;
+      height: 48px;
+      background: var(--accent-bg);
+      border: 1px solid var(--accent-main);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-main);
+      font-weight: 800;
+      font-size: 16px;
+    }
+
+    .brand-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name {
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.5px;
+      color: var(--text-primary);
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    .nav-menu {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .nav-item {
+      padding: 14px 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .nav-item:hover {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+    }
+
+    .nav-item.active {
+      background: var(--accent-bg);
+      color: var(--accent-main);
+    }
+
+    .nav-icon {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      stroke-width: 2;
+      fill: none;
+    }
+    .theme-toggle {
+      margin-top: auto;
+      /* Đẩy xuống dưới cùng */
+      background: transparent;
+      border: 1px solid var(--border-medium);
+      color: var(--text-primary);
+      padding: 12px 16px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+
+    .theme-toggle:hover {
+      background: var(--bg-hover);
+    }
+
+    .theme-toggle svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      stroke-width: 2;
+      fill: none;
+    }
+/* Report-specific adaptations retain index typography, colors and dashboard navigation. */
+:root,[data-theme="dark"],[data-theme="light"]{
+ --side:280px;--bg:var(--bg-app);--paper:var(--bg-sidebar);--ink:var(--text-primary);
+ --muted:var(--text-secondary);--line:var(--border-light);--blue:var(--accent-main);
+ --link:var(--accent-main);--soft:var(--bg-hover);--code:var(--bg-hover);--yellow:var(--hcmut-gold)
+}
+body{font-size:16px;line-height:1.75;background:var(--bg-app);color:var(--text-primary)}
+.sidebar{position:fixed;inset:0 auto 0 0;height:100dvh;overflow-y:auto;z-index:10}
+.sidebar .logo-container{flex-shrink:0}.sidebar .nav-menu{flex-shrink:0}
+.sidebar .toc-title{margin:22px 0 10px;padding-top:18px;border-top:1px solid var(--border-light);font-size:12px}
+.sidebar .toc{flex:1;min-height:110px;overflow:auto}.sidebar .toc a{font-size:13px;line-height:1.5}
+.sidebar-tools{display:flex;flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:nowrap;gap:8px;padding-top:12px;margin-top:12px;flex-shrink:0}
+.sidebar-tools .language-link{display:inline-flex;align-items:center;justify-content:center;height:34px;padding:0 10px;border:1px solid var(--border-medium);border-radius:8px;font-size:13px;line-height:1;white-space:nowrap;text-decoration:none}.sidebar-tools .theme-toggle{margin-top:0;width:auto;height:34px;padding:0 10px;gap:6px;border-radius:8px;font-size:13px;line-height:1;white-space:nowrap}.sidebar-tools .theme-toggle svg{width:16px;height:16px}.sidebar-tools .language-link:hover{background:var(--bg-hover)}
+main{margin-left:280px;padding:48px 64px 70px;max-width:none;min-width:0}
+.univ-banner{gap:24px;margin-bottom:32px;padding-bottom:32px;border-bottom:1px dashed var(--border-medium)}
+.univ-banner img{width:80px;height:80px;background:#fff;border-radius:12px;padding:8px;box-shadow:0 2px 10px rgba(0,0,0,.1)}
+.univ-name{font-size:18px;font-weight:800;color:var(--accent-main);letter-spacing:.5px;text-transform:uppercase;margin-bottom:6px;line-height:1.5}
+.faculty-name{font-size:15px;color:var(--text-secondary);font-weight:500}.univ-banner p{font-size:15px}
+.hero{padding:0 0 24px}.hero h1{font-size:36px;font-weight:800;letter-spacing:-1px;line-height:1.3;margin-bottom:12px}
+.hero .intro{font-size:16px;font-weight:500}.hero .eyebrow{font-size:12px}
+.notebook-markdown h2{font-size:24px}.notebook-markdown h3{font-size:20px}.notebook-markdown h4{font-size:18px}
+.notebook-markdown p,.notebook-markdown li,.cell-output p{font-size:16px}.interpretation>p:first-child{font-size:17px}
+table{font-size:14px}td,th{overflow-wrap:break-word;word-break:normal}.empty-table-note{color:var(--muted);font-style:italic}.console{font-size:13px}.chart figcaption{font-size:13px}
+.metric strong{font-size:28px}.metric span{font-size:13px}.theme-toggle svg,.nav-icon{flex-shrink:0}
+.collection-intro{padding-top:10px}.collection-intro h2{margin-top:15px}
+
+/* Justify report prose while preserving the alignment of structured content. */
+.hero .intro,.read-guide,.notebook-markdown p,.notebook-markdown li,.cell-output p{
+ text-align:justify;text-align-last:left;text-justify:inter-word;hyphens:auto;overflow-wrap:break-word;
+}
+.notebook-markdown th,.notebook-markdown td,.cell-output th,.cell-output td,
+.code-block pre,.code-block code,.console,summary,figcaption{text-align:left;text-align-last:auto;hyphens:none}
+.math{text-align:center;text-align-last:auto;hyphens:none}
+
+/* Let the article contents own the sidebar height; Dashboard stays behind one icon. */
+.sidebar .logo-container{position:relative;gap:12px;margin-bottom:20px}
+.dashboard-switch{position:relative;flex:0 0 40px;margin-left:auto;z-index:30}
+.dashboard-switch>summary{width:40px;height:40px;padding:9px;display:flex;align-items:center;justify-content:center;list-style:none;border:1px solid var(--border-medium);border-radius:10px;background:var(--bg-sidebar);color:var(--accent-main);cursor:pointer}
+.dashboard-switch>summary::before{content:none}.dashboard-switch>summary::-webkit-details-marker{display:none}
+.dashboard-switch>summary svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.8;fill:none}
+.dashboard-switch[open]>summary,.dashboard-switch>summary:hover{background:var(--accent-bg);border-color:var(--accent-main)}
+.dashboard-switch>.nav-menu{position:absolute;top:calc(100% + 10px);right:0;width:232px;max-height:65vh;overflow:auto;padding:10px;background:var(--bg-sidebar);border:1px solid var(--border-medium);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.18);z-index:40}
+.dashboard-switch:not([open])>.nav-menu{display:none}
+.dashboard-switch .nav-item{font-size:14px;padding:12px;gap:10px}
+.dashboard-switch .nav-item[href^="https:"]{margin-top:8px!important}
+.sidebar .toc-title{margin:2px 0 12px;padding:0;border:0}
+.sidebar .toc{min-height:180px}
+.mobile-bar .dashboard-switch{margin-left:0;margin-right:auto;flex-shrink:0}
+.mobile-bar .dashboard-switch>.nav-menu{right:auto;left:0}
+@media(max-width:1100px) and (min-width:901px){main{padding:36px 32px 60px}.hero h1{font-size:32px}}
+@media(max-width:900px){.sidebar{display:none}main{margin-left:0;padding:24px 20px 50px}.mobile-bar{display:flex;gap:12px;align-items:center;justify-content:space-between;padding-bottom:22px}.mobile-toc{display:block!important}.hero h1{font-size:30px}.univ-name{font-size:16px}.univ-banner img{width:64px;height:64px}.univ-banner{gap:16px}.faculty-name,.univ-banner p{font-size:14px}}
+@media(max-width:480px){.hero h1{font-size:28px}.univ-banner img{width:52px;height:52px}.univ-name{font-size:14px}.univ-banner p{font-size:13px}}
+@media print{.sidebar,.mobile-bar{display:none!important}main{margin:0;padding:0}}
+
+/* Image report additions */
+.table-caption{font-size:13px!important;font-weight:700;color:var(--muted);margin:26px 0 -6px!important;text-align:left!important}
+.table-scroll{max-height:none}
+td.num,th.num{text-align:right!important;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.total td{font-weight:700;background:var(--soft)}
+.report-figure{text-align:center}
+.report-figure img{margin:0 auto;max-width:980px}
+.report-figure.fig-narrow img{max-width:760px}
+.report-figure.fig-tall img{max-width:520px}
+.fig-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fig-pair.fig-stack .fig-grid{grid-template-columns:1fr}
+.report-figure figcaption,.pipeline-figure figcaption{text-align:center!important;font-weight:600}
+[data-theme="dark"] .report-figure figcaption{color:#475569}
+.pipeline{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center;padding:14px 4px;color:#14263b;font-size:13px;line-height:1.45}
+.pipe-shared,.pipe-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pipe-branches{display:flex;flex-direction:column;gap:12px;border-left:2px solid #003366;padding-left:14px}
+.pipe-box{border:1px solid #9fb3c8;background:#f4f8fc;border-radius:7px;padding:7px 11px;text-align:center}
+.pipe-out{background:#003366;color:#fff;border-color:#003366;font-weight:700}
+.pipe-tag{font-weight:800;color:#003366;min-width:64px}
+.pipe-arrow{color:#003366;font-weight:700}
+.references li{margin:10px 0;font-size:15px}
+@media(max-width:700px){.fig-grid{grid-template-columns:1fr}.pipe-branches{border-left:0;padding-left:0}}
+</style>
+<script>window.MathJax={"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "displayMath": [["$$", "$$"], ["\\[", "\\]"]]}, "options": {"skipHtmlTags": ["script", "noscript", "style", "textarea", "pre", "code"]}};</script>
+<script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head><body>
+<a class="skip" href="#main">Đến báo cáo</a>
+<aside aria-label="Dashboard navigation" class="sidebar"><div class="logo-container">
+<div class="sidebar-avatar">G8</div>
+<div class="brand-group">
+<div class="brand-name">Workspace</div>
+<div class="brand-sub">Project Hub</div>
+</div>
+<details class="dashboard-switch"><summary aria-label="Dashboard navigation" title="Dashboard"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><rect height="7" rx="1" width="7" x="3" y="3"></rect><rect height="7" rx="1" width="7" x="14" y="3"></rect><rect height="7" rx="1" width="7" x="3" y="14"></rect><rect height="7" rx="1" width="7" x="14" y="14"></rect></svg></summary><nav aria-label="Dashboard" class="nav-menu">
+<a class="nav-item" href="index.html">
+<svg class="nav-icon" viewbox="0 0 24 24">
+<rect height="7" width="7" x="3" y="3"></rect>
+<rect height="7" width="7" x="14" y="3"></rect>
+<rect height="7" width="7" x="14" y="14"></rect>
+<rect height="7" width="7" x="3" y="14"></rect>
+</svg>
+          Overview
+        </a>
+<a class="nav-item" href="tabular.html">
+<svg class="nav-icon" viewbox="0 0 24 24">
+<rect height="18" rx="2" ry="2" width="18" x="3" y="3"></rect>
+<line x1="3" x2="21" y1="9" y2="9"></line>
+<line x1="9" x2="9" y1="21" y2="9"></line>
+</svg>
+          Tabular Data
+        </a>
+<a class="nav-item" href="text.html">
+<svg class="nav-icon" viewbox="0 0 24 24">
+<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+</svg>
+          Text Data
+        </a>
+<a aria-current="page" class="nav-item active" href="image.html">
+<svg class="nav-icon" viewbox="0 0 24 24">
+<rect height="18" rx="2" ry="2" width="18" x="3" y="3"></rect>
+<circle cx="8.5" cy="8.5" r="1.5"></circle>
+<polyline points="21 15 16 10 5 21"></polyline>
+</svg>
+          Image Data
+        </a>
+<a class="nav-item" href="https://github.com/nhatnguyen920/G8-Workspace" rel="noopener noreferrer" style="margin-top: 24px;" target="_blank">
+<svg class="nav-icon" viewbox="0 0 24 24">
+<path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22">
+</path>
+</svg>
+          GitHub Repo
+        </a>
+</nav></details></div><div class="toc-title">Mục lục báo cáo</div><nav aria-label="Report contents" class="toc"><a class="" href="#gioi-thieu">1. Giới thiệu bài toán</a><a class="" href="#nguon-du-lieu">2. Nguồn dữ liệu và đối chiếu yêu cầu đề bài</a><a class="sub" href="#nguon-goc">2.1. Nguồn gốc và quy mô</a><a class="sub" href="#cau-truc">2.2. Cấu trúc dữ liệu</a><a class="" href="#eda">3. Khảo sát và kiểm tra chất lượng dữ liệu</a><a class="sub" href="#toan-ven">3.1. Tính toàn vẹn và kích thước ảnh</a><a class="sub" href="#phan-bo-lop">3.2. Phân bố lớp và mức mất cân bằng</a><a class="sub" href="#mau-sac">3.3. Màu sắc theo loài: sắc độ chuẩn hóa và chỉ số ExG</a><a class="sub" href="#do-sang">3.4. Độ sáng theo loài</a><a class="sub" href="#phien-chup">3.5. Phiên chụp và ảnh trùng lặp</a><a class="sub" href="#khong-gian-dac-trung">3.6. Không gian đặc trưng: màu trung bình so với ResNet50 embedding</a><a class="sub" href="#anh-mau">3.7. Ảnh mẫu từng loài</a><a class="" href="#chuan-bi">4. Chuẩn bị dữ liệu</a><a class="sub" href="#chia-ngau-nhien">4.1. Chia ngẫu nhiên có phân tầng</a><a class="sub" href="#chia-theo-phien">4.2. Chia theo phiên chụp</a><a class="sub" href="#tien-xu-ly">4.3. Tiền xử lý và augmentation</a><a class="sub" href="#trich-dac-trung">4.4. Trích đặc trưng ResNet50 đóng băng</a><a class="" href="#mo-hinh">5. Phân tích và mô hình hóa</a><a class="sub" href="#nhanh-a">5.1. Nhánh A: đặc trưng đóng băng + Scikit-learn</a><a class="sub" href="#nhanh-b">5.2. Nhánh B: fine-tune nhẹ ResNet50</a><a class="sub" href="#class-weight-aug">5.3. Class weight và augmentation</a><a class="sub" href="#phien-chua-thay">5.4. Đánh giá trên phiên chụp chưa thấy</a><a class="" href="#danh-gia-test">6. Đánh giá trên tập test</a><a class="sub" href="#cau-hoi-1">6.1. Fine-tune nhẹ ResNet50 có phân loại tốt hơn dùng ResNet50 đóng băng kết hợp Logistic Regression không?</a><a class="sub" href="#cau-hoi-2">6.2. Trọng số lớp (class weight) và tăng cường dữ liệu (augmentation) có làm tăng Macro-F1 không?</a><a class="sub" href="#cau-hoi-3">6.3. Mô hình có còn nhận diện tốt ảnh từ các phiên chụp chưa từng thấy khi huấn luyện không?</a><a class="sub" href="#phan-tich-loi">6.4. Phân tích lỗi của mô hình tốt nhất: các cặp loài bị nhầm nhiều nhất và quan sát ảnh bị đoán sai</a><a class="" href="#tong-ket">7. Tổng kết và hướng mở rộng</a><a class="sub" href="#ket-luan">7.1. Kết luận cho ba nội dung đánh giá</a><a class="sub" href="#han-che">7.2. Hạn chế</a><a class="sub" href="#huong-mo-rong">7.3. Hướng mở rộng</a><a class="" href="#moi-truong">8. Môi trường và khả năng tái lập</a><a class="" href="#tai-lieu">Tài liệu tham khảo</a></nav><div class="sidebar-tools"><a class="language-link" href="assets/image_data/G8_Image_Report.pdf" rel="noopener noreferrer" target="_blank">PDF</a><button aria-label="Switch to dark theme" class="theme-toggle" data-theme-toggle="" title="Switch to dark theme" type="button">
+<svg aria-hidden="true" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="5"></circle><line x1="12" x2="12" y1="1" y2="3"></line><line x1="12" x2="12" y1="21" y2="23"></line><line x1="4.22" x2="5.64" y1="4.22" y2="5.64"></line><line x1="18.36" x2="19.78" y1="18.36" y2="19.78"></line><line x1="1" x2="3" y1="12" y2="12"></line><line x1="21" x2="23" y1="12" y2="12"></line><line x1="4.22" x2="5.64" y1="19.78" y2="18.36"></line><line x1="18.36" x2="19.78" y1="5.64" y2="4.22"></line>
+</svg>
+<span data-theme-label="">Dark</span>
+</button></div></aside>
+<main class="main-content" id="main"><nav class="mobile-bar"><details class="dashboard-switch"><summary aria-label="Dashboard navigation" title="Dashboard"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><rect height="7" rx="1" width="7" x="3" y="3"></rect><rect height="7" rx="1" width="7" x="14" y="3"></rect><rect height="7" rx="1" width="7" x="3" y="14"></rect><rect height="7" rx="1" width="7" x="14" y="14"></rect></svg></summary><nav aria-label="Dashboard" class="nav-menu">
+<a class="nav-item" href="index.html">
+<svg class="nav-icon" viewbox="0 0 24 24">
+<rect height="7" width="7" x="3" y="3"></rect>
+<rect height="7" width="7" x="14" y="3"></rect>
+<rect height="7" width="7" x="14" y="14"></rect>
+<rect height="7" width="7" x="3" y="14"></rect>
+</svg>
+          Overview
+        </a>
+<a class="nav-item" href="tabular.html">
+<svg class="nav-icon" viewbox="0 0 24 24">
+<rect height="18" rx="2" ry="2" width="18" x="3" y="3"></rect>
+<line x1="3" x2="21" y1="9" y2="9"></line>
+<line x1="9" x2="9" y1="21" y2="9"></line>
+</svg>
+          Tabular Data
+        </a>
+<a class="nav-item" href="text.html">
+<svg class="nav-icon" viewbox="0 0 24 24">
+<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+</svg>
+          Text Data
+        </a>
+<a aria-current="page" class="nav-item active" href="image.html">
+<svg class="nav-icon" viewbox="0 0 24 24">
+<rect height="18" rx="2" ry="2" width="18" x="3" y="3"></rect>
+<circle cx="8.5" cy="8.5" r="1.5"></circle>
+<polyline points="21 15 16 10 5 21"></polyline>
+</svg>
+          Image Data
+        </a>
+<a class="nav-item" href="https://github.com/nhatnguyen920/G8-Workspace" rel="noopener noreferrer" style="margin-top: 24px;" target="_blank">
+<svg class="nav-icon" viewbox="0 0 24 24">
+<path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22">
+</path>
+</svg>
+          GitHub Repo
+        </a>
+</nav></details><a href="image.html">Image Data</a><a href="assets/image_data/G8_Image_Report.pdf" rel="noopener noreferrer" target="_blank">PDF</a><button class="theme-button" data-theme-toggle="" type="button">Theme</button></nav>
+<header class="univ-banner univ-header"><img alt="HCMUT" src="image/hcmut.png"/><div><div class="univ-name">Đại học Quốc gia TP.HCM — Trường Đại học Bách Khoa</div><p class="faculty-name">Khoa Khoa học và Kỹ thuật Máy tính · Học kỳ 261 (2026–2027)</p><p>Nền tảng lập trình cho phân tích và trực quan dữ liệu · Dr. Lê Thành Sách</p></div></header>
+<header class="hero"><p><a href="image.html">Image Data</a> / Báo cáo</p><div class="eyebrow">BÁO CÁO DỮ LIỆU ẢNH · NHÓM G8</div><h1>Phân loại ảnh cỏ dại DeepWeeds với ResNet50 pretrained</h1><p class="intro">Khảo sát chất lượng và phân bố của 17.509 ảnh cỏ dại, chia dữ liệu chống rò rỉ theo phiên chụp, so sánh ResNet50 đóng băng + Scikit-learn với fine-tune nhẹ, đánh giá class weight, augmentation và độ bền trên phiên chụp chưa thấy.</p>
+<p class="intro" style="font-size:14px">Thành viên: Nguyễn Minh Chiến (2570179) · Nguyễn Trọng Nhật (2570472) · Tháng 12/2026</p>
+<div class="actions"><a class="primary" href="#danh-gia-test">Xem kết quả test</a><a href="https://colab.research.google.com/drive/1eqZ8ntPa9YFPnnwjWagouVwionhFO89f?usp=sharing" rel="noopener noreferrer" target="_blank">Mở notebook</a><a href="assets/image_data/G8_Image_Report.pdf" rel="noopener noreferrer" target="_blank">Đọc bản PDF</a><a href="https://github.com/AlexOlsen/DeepWeeds" rel="noopener noreferrer" target="_blank">Dữ liệu DeepWeeds</a></div>
+<div class="metrics"><div class="metric"><strong>17.509</strong><span>Ảnh 256 × 256 RGB</span></div><div class="metric"><strong>9</strong><span>Lớp · 8 loài cỏ dại + Negative</span></div><div class="metric"><strong>0,8984</strong><span>Macro-F1 test tốt nhất</span></div><div class="metric"><strong>−0,12</strong><span>Macro-F1 khi gặp phiên chụp mới</span></div></div></header>
+<details class="mobile-toc"><summary>Mục lục báo cáo</summary><nav><a class="" href="#gioi-thieu">1. Giới thiệu bài toán</a><a class="" href="#nguon-du-lieu">2. Nguồn dữ liệu và đối chiếu yêu cầu đề bài</a><a class="sub" href="#nguon-goc">2.1. Nguồn gốc và quy mô</a><a class="sub" href="#cau-truc">2.2. Cấu trúc dữ liệu</a><a class="" href="#eda">3. Khảo sát và kiểm tra chất lượng dữ liệu</a><a class="sub" href="#toan-ven">3.1. Tính toàn vẹn và kích thước ảnh</a><a class="sub" href="#phan-bo-lop">3.2. Phân bố lớp và mức mất cân bằng</a><a class="sub" href="#mau-sac">3.3. Màu sắc theo loài: sắc độ chuẩn hóa và chỉ số ExG</a><a class="sub" href="#do-sang">3.4. Độ sáng theo loài</a><a class="sub" href="#phien-chup">3.5. Phiên chụp và ảnh trùng lặp</a><a class="sub" href="#khong-gian-dac-trung">3.6. Không gian đặc trưng: màu trung bình so với ResNet50 embedding</a><a class="sub" href="#anh-mau">3.7. Ảnh mẫu từng loài</a><a class="" href="#chuan-bi">4. Chuẩn bị dữ liệu</a><a class="sub" href="#chia-ngau-nhien">4.1. Chia ngẫu nhiên có phân tầng</a><a class="sub" href="#chia-theo-phien">4.2. Chia theo phiên chụp</a><a class="sub" href="#tien-xu-ly">4.3. Tiền xử lý và augmentation</a><a class="sub" href="#trich-dac-trung">4.4. Trích đặc trưng ResNet50 đóng băng</a><a class="" href="#mo-hinh">5. Phân tích và mô hình hóa</a><a class="sub" href="#nhanh-a">5.1. Nhánh A: đặc trưng đóng băng + Scikit-learn</a><a class="sub" href="#nhanh-b">5.2. Nhánh B: fine-tune nhẹ ResNet50</a><a class="sub" href="#class-weight-aug">5.3. Class weight và augmentation</a><a class="sub" href="#phien-chua-thay">5.4. Đánh giá trên phiên chụp chưa thấy</a><a class="" href="#danh-gia-test">6. Đánh giá trên tập test</a><a class="sub" href="#cau-hoi-1">6.1. Fine-tune nhẹ ResNet50 có phân loại tốt hơn dùng ResNet50 đóng băng kết hợp Logistic Regression không?</a><a class="sub" href="#cau-hoi-2">6.2. Trọng số lớp (class weight) và tăng cường dữ liệu (augmentation) có làm tăng Macro-F1 không?</a><a class="sub" href="#cau-hoi-3">6.3. Mô hình có còn nhận diện tốt ảnh từ các phiên chụp chưa từng thấy khi huấn luyện không?</a><a class="sub" href="#phan-tich-loi">6.4. Phân tích lỗi của mô hình tốt nhất: các cặp loài bị nhầm nhiều nhất và quan sát ảnh bị đoán sai</a><a class="" href="#tong-ket">7. Tổng kết và hướng mở rộng</a><a class="sub" href="#ket-luan">7.1. Kết luận cho ba nội dung đánh giá</a><a class="sub" href="#han-che">7.2. Hạn chế</a><a class="sub" href="#huong-mo-rong">7.3. Hướng mở rộng</a><a class="" href="#moi-truong">8. Môi trường và khả năng tái lập</a><a class="" href="#tai-lieu">Tài liệu tham khảo</a></nav></details>
+<div id="report-content"><div class="notebook-markdown"><h2 id="gioi-thieu">1. Giới thiệu bài toán</h2>
+<p>Cỏ dại cạnh tranh nước, dinh dưỡng và ánh sáng với cây trồng, đồng thời làm giảm năng suất đồng cỏ chăn nuôi. Việc phun thuốc diệt cỏ trên toàn bộ diện tích vừa tốn kém vừa ảnh hưởng đến môi trường; vì vậy các hệ thống phun chọn lọc cần biết chính xác trong từng khung hình có loài cỏ dại nào hay chỉ là nền thực vật bản địa. Đây là động cơ để xây dựng mô hình nhận dạng loài cỏ dại từ ảnh chụp ngoài đồng.</p>
+<p>Bài toán được đặt ra là: cho một ảnh RGB kích thước 256 × 256 chụp từ trên xuống tại hiện trường, xác định ảnh thuộc một trong <strong>8 loài cỏ dại</strong> hay thuộc lớp <strong>Negative</strong> (nền, không có loài mục tiêu). Đây là bài toán phân loại đa lớp có giám sát với 9 lớp. Đầu vào của mô hình chỉ là ảnh; nhãn <code>Species</code> được giữ riêng làm căn cứ học và đánh giá.</p>
+<p>Theo yêu cầu đề bài đối với dữ liệu ảnh, nhóm không huấn luyện CNN từ đầu mà dùng mô hình <strong>ResNet50 pretrained trên ImageNet</strong> theo cả hai cách được cho phép: (A) <strong>feature extractor</strong> — đóng băng backbone, trích vector đặc trưng rồi huấn luyện classifier nông của Scikit-learn; và (B) <strong>fine-tuning nhẹ</strong> — mở khóa khối cuối <code>layer4</code> với learning rate nhỏ. Notebook được tổ chức xoay quanh ba nội dung đánh giá:</p>
+<ol>
+<li><strong>Fine-tune so với đặc trưng đóng băng.</strong> Fine-tune nhẹ ResNet50 (mở <code>layer4</code>) có cải thiện Macro-F1 so với ResNet50 đóng băng + classifier Scikit-learn (Logistic Regression, SVM, kNN) trên cùng tập test không? Loài nào được lợi nhiều nhất?</li>
+<li><strong>Ảnh hưởng của class weight và augmentation.</strong> Class weight và augmentation có cải thiện Macro-F1, đặc biệt là khả năng phân biệt lớp Negative với cỏ dại không?</li>
+<li><strong>Độ bền theo phiên chụp.</strong> Kết quả có giữ được khi chia train/val/test theo phiên chụp thay vì chia ngẫu nhiên không?</li>
+</ol>
+<p>Do lớp Negative chiếm khoảng 52% dữ liệu, chỉ số chính là <strong>Macro-F1</strong>; Accuracy chỉ dùng để tham khảo. Mô hình và siêu tham số được chọn trên tập validation; tập test chỉ dùng một lần ở cuối, chung cho mọi mô hình của cùng một cách chia.</p>
+</div>
+
+<div class="notebook-markdown"><h2 id="nguon-du-lieu">2. Nguồn dữ liệu và đối chiếu yêu cầu đề bài</h2>
+<h3 id="nguon-goc">2.1. Nguồn gốc và quy mô</h3>
+<p>DeepWeeds là tập dữ liệu ảnh đa lớp do Olsen và cộng sự công bố năm 2019 <a href="#tai-lieu">[1]</a>, được thu thập trực tiếp ngoài đồng tại bang Queensland (Úc). Khác với ảnh chụp trong phòng thí nghiệm, ảnh DeepWeeds chứa nhiều thách thức thực tế: ánh sáng thay đổi, góc chụp và tỉ lệ khác nhau, cây bị che khuất và nền đất, đá, cỏ khô rất đa dạng. Notebook tải ảnh từ bản lưu trên Google Drive và tệp nhãn <code>labels.csv</code> từ kho GitHub chính thức của tác giả.</p>
+<p><strong>Bài báo gốc:</strong> <a href="https://doi.org/10.1038/s41598-018-38343-3" rel="noopener noreferrer" target="_blank">https://doi.org/10.1038/s41598-018-38343-3</a><br/><strong>Kho dữ liệu <a href="#tai-lieu">[2]</a>:</strong> <a href="https://github.com/AlexOlsen/DeepWeeds" rel="noopener noreferrer" target="_blank">https://github.com/AlexOlsen/DeepWeeds</a></p>
+<p class="table-caption">Bảng 1: Đối chiếu DeepWeeds với ràng buộc dữ liệu ảnh của đề bài</p>
+<div class="table-scroll"><table><thead><tr><th>Tiêu chí của đề</th><th>Đặc điểm của DeepWeeds</th></tr></thead><tbody>
+<tr><td>Tối thiểu 5.000 ảnh</td><td>17.509 ảnh</td></tr>
+<tr><td>Ít nhất 3 lớp</td><td>9 lớp: 8 loài cỏ dại và 1 lớp Negative</td></tr>
+<tr><td>Cạnh ngắn ≥ 128 px</td><td>Toàn bộ ảnh 256 × 256, RGB (đã kiểm tra bằng code)</td></tr>
+<tr><td>Không dùng toy dataset</td><td>Dữ liệu thực tế chuyên ngành nông nghiệp chính xác</td></tr>
+<tr><td>Dùng mô hình pretrained</td><td>ResNet50 <code>IMAGENET1K_V2</code>: feature extractor và fine-tune nhẹ</td></tr>
+<tr><td>Nêu rõ split, tránh rò rỉ</td><td>Hai cách chia: ngẫu nhiên phân tầng và theo phiên chụp; đo mức rò rỉ</td></tr>
+<tr><td>Augmentation có giải thích</td><td>Crop, lật, ColorJitter; mục tiêu gắn với kết quả EDA</td></tr>
+</tbody></table></div>
+<h3 id="cau-truc">2.2. Cấu trúc dữ liệu</h3>
+<p>Ảnh được lưu phẳng trong thư mục <code>images/</code>, tên tệp có dạng <code>YYYYMMDD-HHMMSS-N.jpg</code>, ví dụ <code>20160928-140314-0.jpg</code>: tám ký tự đầu là ngày chụp, sáu ký tự tiếp theo là giờ-phút-giây và N là số thứ tự (0–4). Tệp <code>labels.csv</code> gồm ba cột <code>Filename</code>, <code>Label</code> (0–8) và <code>Species</code>. Thứ tự nhãn số là: Chinee apple, Lantana, Parkinsonia, Parthenium, Prickly acacia, Rubber vine, Siam weed, Snake weed, Negative. Thông tin thời gian trong tên tệp được tận dụng ở <a href="#phien-chup">mục 3.5</a> để định nghĩa phiên chụp.</p>
+</div>
+
+<div class="notebook-markdown"><h2 id="eda">3. Khảo sát và kiểm tra chất lượng dữ liệu</h2>
+<div class="interpretation"><p><strong>Phạm vi dữ liệu của EDA và nguy cơ rò rỉ.</strong> Các phân tích trong mục này được thực hiện trên toàn bộ 17.509 ảnh, trước khi chia train/validation/test. Điều này không gây rò rỉ trực tiếp vì EDA chỉ mang tính mô tả: không tham số nào của mô hình được học từ validation hay test. <code>StandardScaler</code> và class weight chỉ học từ train, chuẩn hóa ảnh dùng mean/std của ImageNet, còn ResNet50 dùng để trích đặc trưng và vẽ t-SNE được đóng băng nên không học gì từ dữ liệu.</p>
+<p>Một số quyết định thiết kế như tham số augmentation hay cách định nghĩa phiên chụp có được rút ra từ EDA, tức có “nhìn” cả ảnh test. Tuy nhiên đây đều là lựa chọn tổng quát, không được tinh chỉnh để tăng điểm trên test. Train chiếm 80% dữ liệu và được chia phân tầng, nên nếu chỉ khảo sát trên train thì các kết luận gần như không đổi.</p></div>
+<h3 id="toan-ven">3.1. Tính toàn vẹn và kích thước ảnh</h3>
+<p>Trước khi phân tích, notebook kiểm tra hai điều: mọi tên tệp trong <code>labels.csv</code> đều có ảnh tương ứng, và mọi ảnh đọc được bằng OpenCV với đúng kích thước (256, 256, 3). Hàm <code>inspect_image</code> trả về một bộ giá trị cố định cho mỗi ảnh (chiều cao, chiều rộng, trung bình từng kênh R, G, B và độ sáng theo công thức 0,2126R + 0,7152G + 0,0722B). Ảnh lỗi được đánh dấu bằng giá trị <code>None</code> thay vì 0, để không lẫn với ảnh thật sự tối. Hàm được thử trước trên một ảnh có thật và một tên tệp không tồn tại, sau đó chạy cho toàn bộ dữ liệu.</p>
+<p class="table-caption">Bảng 2: Kết quả kiểm tra chất lượng ảnh</p>
+<div class="table-scroll"><table><thead><tr><th>Nội dung</th><th>Kết quả</th></tr></thead><tbody>
+<tr><td>Tên tệp trong nhãn nhưng thiếu ảnh</td><td>0</td></tr>
+<tr><td>Ảnh không đọc được</td><td>0</td></tr>
+<tr><td>Ảnh sai kích thước</td><td>0; cả 17.509 ảnh đều 256 × 256 × 3</td></tr>
+<tr><td>Ảnh trùng tuyệt đối (cùng MD5)</td><td>0 nhóm trùng</td></tr>
+<tr><td>Nhóm trùng mang nhãn mâu thuẫn</td><td>0</td></tr>
+</tbody></table></div>
+<p>Dữ liệu không có giá trị thiếu hay ảnh hỏng, nên không cần bước loại bỏ hoặc sửa ảnh. Các đặc trưng màu và độ sáng tính ở bước này được ghép vào bảng nhãn để dùng cho các phân tích tiếp theo.</p>
+
+<h3 id="phan-bo-lop">3.2. Phân bố lớp và mức mất cân bằng</h3>
+<p class="table-caption">Bảng 3: Số ảnh và tỉ lệ của từng lớp trên toàn bộ dữ liệu</p>
+<div class="table-scroll"><table><thead><tr><th>Lớp</th><th class="num">Số ảnh</th><th class="num">Tỉ lệ (%)</th></tr></thead><tbody>
+<tr><td>Negative</td><td class="num">9.106</td><td class="num">52,01</td></tr>
+<tr><td>Chinee apple</td><td class="num">1.125</td><td class="num">6,43</td></tr>
+<tr><td>Siam weed</td><td class="num">1.074</td><td class="num">6,13</td></tr>
+<tr><td>Lantana</td><td class="num">1.064</td><td class="num">6,08</td></tr>
+<tr><td>Prickly acacia</td><td class="num">1.062</td><td class="num">6,07</td></tr>
+<tr><td>Parkinsonia</td><td class="num">1.031</td><td class="num">5,89</td></tr>
+<tr><td>Parthenium</td><td class="num">1.022</td><td class="num">5,84</td></tr>
+<tr><td>Snake weed</td><td class="num">1.016</td><td class="num">5,80</td></tr>
+<tr><td>Rubber vine</td><td class="num">1.009</td><td class="num">5,76</td></tr>
+<tr class="total"><td>Tổng</td><td class="num">17.509</td><td class="num">100</td></tr>
+</tbody></table></div>
+<figure class="chart report-figure fig-narrow"><a href="assets/image_data/report/fig01-class-distribution.png" target="_blank" rel="noopener noreferrer"><img alt="Phân bố lớp: Negative chiếm 52%, 8 loài cỏ dại gần như cân bằng" loading="lazy" src="assets/image_data/report/fig01-class-distribution.png"/></a><figcaption>Hình 1: Phân bố lớp: Negative chiếm 52%, 8 loài cỏ dại gần như cân bằng</figcaption></figure>
+<p>Mất cân bằng chỉ đến từ lớp Negative; 8 loài cỏ dại gần như cân bằng nhau (5,8% đến 6,4% mỗi loài). Để định lượng hệ quả, notebook đánh giá một mô hình “ngây thơ” luôn đoán Negative: mô hình này đạt <strong>Accuracy 0,520 nhưng Macro-F1 chỉ 0,076</strong>. Vì vậy Accuracy không phản ánh đúng chất lượng phân loại các loài cỏ dại, và Macro-F1 được chọn làm chỉ số chính:</p>
+<div class="math">$$\text{Precision}_c=\frac{TP_c}{TP_c+FP_c},\qquad \text{Recall}_c=\frac{TP_c}{TP_c+FN_c},\qquad F1_c=\frac{2\,\text{Precision}_c\,\text{Recall}_c}{\text{Precision}_c+\text{Recall}_c},\qquad \text{Macro-F1}=\frac{1}{K}\sum_{c=1}^{K}F1_c.$$</div>
+<p>Với K = 9, mỗi lớp có trọng số như nhau bất kể số ảnh. Bên cạnh đó, precision và recall của riêng lớp Negative được theo dõi xuyên suốt để thấy mô hình nghiêng về phía nào khi nhầm giữa nền và cỏ dại.</p>
+
+<h3 id="mau-sac">3.3. Màu sắc theo loài: sắc độ chuẩn hóa và chỉ số ExG</h3>
+<p>Trung bình trên toàn bộ ảnh, ba kênh có giá trị R = 96,5; G = 99,3; B = 96,8, tức gần như trung tính: kênh xanh lá chỉ nhỉnh hơn khoảng 3%. Để tách thông tin màu khỏi độ sáng, notebook tính sắc độ chuẩn hóa \(r = R/(R+G+B)\), tương tự cho \(g\) và \(b\), rồi tính chỉ số độ xanh Excess Green \(\text{ExG} = 2g - r - b\) <a href="#tai-lieu">[3]</a>.</p>
+<p class="table-caption">Bảng 4: Trung vị chỉ số màu theo loài, sắp xếp theo ExG giảm dần</p>
+<div class="table-scroll"><table><thead><tr><th>Loài</th><th class="num">ExG</th><th class="num">Độ sáng</th><th class="num">r</th><th class="num">g</th><th class="num">b</th></tr></thead><tbody>
+<tr><td>Lantana</td><td class="num">0,084</td><td class="num">100,9</td><td class="num">0,313</td><td class="num">0,361</td><td class="num">0,327</td></tr>
+<tr><td>Siam weed</td><td class="num">0,042</td><td class="num">107,9</td><td class="num">0,323</td><td class="num">0,347</td><td class="num">0,327</td></tr>
+<tr><td>Rubber vine</td><td class="num">0,025</td><td class="num">103,4</td><td class="num">0,322</td><td class="num">0,342</td><td class="num">0,331</td></tr>
+<tr><td>Chinee apple</td><td class="num">0,022</td><td class="num">87,4</td><td class="num">0,335</td><td class="num">0,341</td><td class="num">0,326</td></tr>
+<tr><td>Parkinsonia</td><td class="num">0,016</td><td class="num">92,4</td><td class="num">0,328</td><td class="num">0,339</td><td class="num">0,329</td></tr>
+<tr><td>Parthenium</td><td class="num">0,012</td><td class="num">87,5</td><td class="num">0,328</td><td class="num">0,337</td><td class="num">0,331</td></tr>
+<tr><td>Negative</td><td class="num">0,010</td><td class="num">102,5</td><td class="num">0,330</td><td class="num">0,337</td><td class="num">0,331</td></tr>
+<tr><td>Prickly acacia</td><td class="num">0,008</td><td class="num">85,9</td><td class="num">0,323</td><td class="num">0,336</td><td class="num">0,339</td></tr>
+<tr><td>Snake weed</td><td class="num">0,006</td><td class="num">85,0</td><td class="num">0,337</td><td class="num">0,335</td><td class="num">0,329</td></tr>
+</tbody></table></div>
+<figure class="chart report-figure"><a href="assets/image_data/report/fig02-exg-by-species.png" target="_blank" rel="noopener noreferrer"><img alt="ExG theo loài: hộp của mọi loài đều chồng lấn với Negative, màu trung bình không đủ để phân biệt loài" loading="lazy" src="assets/image_data/report/fig02-exg-by-species.png"/></a><figcaption>Hình 2: ExG theo loài: hộp của mọi loài đều chồng lấn với Negative, màu trung bình không đủ để phân biệt loài</figcaption></figure>
+<p>ExG trung vị của lớp Negative là 0,010 và phần lớn các loài nằm rất gần mức này (0,006 đến 0,025). Chỉ Lantana (0,084) và Siam weed (0,042) xanh hơn nền rõ rệt, có thể do cây chiếm nhiều diện tích khung hình hơn. Tuy vậy, boxplot cho thấy hộp của mọi loài đều chồng lấn với Negative; ngay cả tứ phân vị dưới của Lantana cũng chỉ ngang tứ phân vị trên của Negative. Lớp Negative cũng trải rộng (ExG từ −0,22 đến 0,24), có thể vì ảnh nền rất đa dạng, có cả cây xanh không thuộc loài mục tiêu. Điều này gợi ý rằng phần cây trong khung hình thường không lớn và màu trung bình bị chi phối bởi nền đất, đá, cỏ khô.</p>
+<div class="interpretation"><p>Từ đây rút ra hai hệ quả cho các bước sau. Thứ nhất, màu trung bình không đủ để phân loại, mô hình cần đặc trưng về kết cấu (texture) và hình dạng như của ResNet50 (kiểm chứng ở <a href="#khong-gian-dac-trung">mục 3.6</a>). Thứ hai, vì màu xanh lá là thông tin thật của cây, augmentation không xoay màu (hue) mà chỉ thay đổi nhẹ độ bão hòa; vì cây có thể chỉ chiếm một phần nhỏ khung hình, phép cắt ngẫu nhiên chỉ cắt từ 60% diện tích ảnh trở lên để tránh mất phần cây.</p></div>
+
+<h3 id="do-sang">3.4. Độ sáng theo loài</h3>
+<figure class="chart report-figure fig-narrow"><a href="assets/image_data/report/fig03-brightness-by-species.png" target="_blank" rel="noopener noreferrer"><img alt="Độ sáng theo loài: khác biệt nhỏ và chồng lấn nhiều, Negative có biên độ rộng" loading="lazy" src="assets/image_data/report/fig03-brightness-by-species.png"/></a><figcaption>Hình 3: Độ sáng theo loài: khác biệt nhỏ và chồng lấn nhiều, Negative có biên độ rộng</figcaption></figure>
+<p>Độ sáng trải trong khoảng 40 đến 180 trên thang 0–255, không có ảnh nào quá tối hoặc cháy sáng hoàn toàn. Siam weed sáng nhất (trung vị khoảng 108), trong khi Snake weed, Chinee apple, Prickly acacia và Parthenium tối hơn (khoảng 85 đến 88). Tuy nhiên các hộp chồng lấn nhiều, nên độ sáng chỉ là tín hiệu phân biệt yếu và có thể đến từ điều kiện chụp hơn là đặc điểm của cây. Lớp Negative có biên độ rộng (khoảng 52 đến 160), có thể do chứa nhiều ảnh nền đa dạng, nhưng trung vị không khác biệt lớn so với các loài còn lại. Hệ quả: augmentation cần thay đổi độ sáng và tương phản (ColorJitter) để mô hình không dựa vào độ sáng khi đoán loài.</p>
+
+<h3 id="phien-chup">3.5. Phiên chụp và ảnh trùng lặp</h3>
+<p>Các ảnh chụp liên tiếp trong cùng một lần ra đồng thường rất giống nhau: cùng ánh sáng, cùng nền đất, cùng góc máy. Nếu các ảnh “anh em” này nằm ở cả train lẫn test, mô hình có thể ghi nhớ bối cảnh thay vì nhận ra loài, khiến điểm test cao hơn thực tế. Notebook định nghĩa <strong>phiên chụp là các ảnh có cùng ngày và giờ</strong>, tức 11 ký tự đầu của tên tệp (ví dụ <code>20160928-14</code>). Mức “ngày” không được dùng vì có loài chỉ được chụp trong 2–3 ngày, không đủ để chia vào cả ba tập.</p>
+<p class="table-caption">Bảng 5: Số ngày và số phiên chụp của từng loài (sắp xếp theo số phiên tăng dần)</p>
+<div class="table-scroll"><table><thead><tr><th>Loài</th><th class="num">Số ảnh</th><th class="num">Số ngày chụp</th><th class="num">Số phiên</th><th class="num">Ảnh TB / phiên</th></tr></thead><tbody>
+<tr><td>Parkinsonia</td><td class="num">1.031</td><td class="num">2</td><td class="num">14</td><td class="num">73,6</td></tr>
+<tr><td>Parthenium</td><td class="num">1.022</td><td class="num">3</td><td class="num">15</td><td class="num">68,1</td></tr>
+<tr><td>Siam weed</td><td class="num">1.074</td><td class="num">3</td><td class="num">15</td><td class="num">71,6</td></tr>
+<tr><td>Rubber vine</td><td class="num">1.009</td><td class="num">6</td><td class="num">18</td><td class="num">56,1</td></tr>
+<tr><td>Prickly acacia</td><td class="num">1.062</td><td class="num">6</td><td class="num">23</td><td class="num">46,2</td></tr>
+<tr><td>Lantana</td><td class="num">1.064</td><td class="num">14</td><td class="num">33</td><td class="num">32,2</td></tr>
+<tr><td>Snake weed</td><td class="num">1.016</td><td class="num">20</td><td class="num">38</td><td class="num">26,7</td></tr>
+<tr><td>Chinee apple</td><td class="num">1.125</td><td class="num">22</td><td class="num">43</td><td class="num">26,2</td></tr>
+<tr><td>Negative</td><td class="num">9.106</td><td class="num">34</td><td class="num">74</td><td class="num">123,1</td></tr>
+<tr class="total"><td>Toàn bộ</td><td class="num">17.509</td><td class="num">60</td><td class="num">195</td><td class="num">89,8</td></tr>
+</tbody></table></div>
+<figure class="chart report-figure"><a href="assets/image_data/report/fig04-species-by-date.png" target="_blank" rel="noopener noreferrer"><img alt="Số ảnh theo loài và ngày chụp (thang log): mỗi loài tập trung vào một vài ngày riêng" loading="lazy" src="assets/image_data/report/fig04-species-by-date.png"/></a><figcaption>Hình 4: Số ảnh theo loài và ngày chụp (thang log): mỗi loài tập trung vào một vài ngày riêng</figcaption></figure>
+<p>Dữ liệu được chụp trong 60 ngày, chia thành 195 phiên. Bảng Loài × Ngày cho thấy mỗi loài tập trung vào một vài ngày chụp riêng: Parkinsonia chỉ có 2 ngày, Parthenium và Siam weed 3 ngày; phần lớn ảnh Negative được chụp trong giai đoạn tháng 12/2017 đến tháng 3/2018, khi hầu như không có loài cỏ dại nào được chụp. Do đó mô hình có nguy cơ học “ngày chụp” (ánh sáng, nền đất, mùa) thay cho đặc điểm của cây.</p>
+<p>Kiểm tra MD5 trên nội dung byte của từng tệp không phát hiện ảnh trùng tuyệt đối nào. Tuy nhiên MD5 chỉ bắt được tệp giống hệt từng byte; các khung hình liên tiếp gần giống nhau vẫn có thể gây rò rỉ. Rủi ro này được xử lý bằng cách chia tập theo phiên chụp ở <a href="#chia-theo-phien">mục 4.2</a>.</p>
+
+<h3 id="khong-gian-dac-trung">3.6. Không gian đặc trưng: màu trung bình so với ResNet50 embedding</h3>
+<p>Câu hỏi đặt ra ở bước này: nếu chỉ biết màu trung bình của ảnh thì các loài có tách nhau không, và vector đặc trưng của ResNet50 pretrained có tốt hơn không? Cách làm như sau:</p>
+<ol>
+<li>Lấy mẫu cân bằng 200 ảnh mỗi loài (tổng 1.800 ảnh) để lớp Negative không lấn át biểu đồ.</li>
+<li>Đưa từng ảnh qua ResNet50 đã thay lớp phân loại bằng <code>nn.Identity()</code>, thu được vector 2048 chiều (embedding).</li>
+<li>Giảm 2048 chiều xuống 2 chiều bằng PCA (tuyến tính) và t-SNE (phi tuyến, chạy trên 50 thành phần PCA) để vẽ.</li>
+<li>Đo mức tách lớp bằng silhouette score cho mean RGB và cho embedding.</li>
+</ol>
+<figure class="chart report-figure fig-pair"><div class="fig-grid"><a href="assets/image_data/report/fig05a-pca.png" target="_blank" rel="noopener noreferrer"><img alt="PCA (trái) và t-SNE (phải) của ResNet50 embedding trên 1.800 ảnh mẫu" loading="lazy" src="assets/image_data/report/fig05a-pca.png"/></a><a href="assets/image_data/report/fig05b-tsne.png" target="_blank" rel="noopener noreferrer"><img alt="PCA (trái) và t-SNE (phải) của ResNet50 embedding trên 1.800 ảnh mẫu" loading="lazy" src="assets/image_data/report/fig05b-tsne.png"/></a></div><figcaption>Hình 5: PCA (trái) và t-SNE (phải) của ResNet50 embedding trên 1.800 ảnh mẫu</figcaption></figure>
+<p class="table-caption">Bảng 6: Silhouette score của hai không gian đặc trưng</p>
+<div class="table-scroll"><table><thead><tr><th>Không gian đặc trưng</th><th class="num">Silhouette</th></tr></thead><tbody>
+<tr><td>Mean RGB (3 chiều)</td><td class="num">−0,134</td></tr>
+<tr><td>ResNet50 embedding (2048 chiều)</td><td class="num">0,005</td></tr>
+</tbody></table></div>
+<p>Silhouette của mean RGB âm (−0,134): các lớp trộn lẫn hoàn toàn, khớp với nhận xét ở phần màu sắc. Embedding pretrained tách lớp một phần: trên t-SNE, một số loài như Prickly acacia, Rubber vine, Lantana, Parthenium và Siam weed tạo cụm tương đối rõ, trong khi PCA 2D chồng lấn mạnh. Silhouette của embedding chỉ đạt 0,005 vì nhiều loài bị tách thành nhiều cụm con (có thể ứng với các phiên chụp khác nhau) và các cụm vẫn lẫn vào nhau.</p>
+<p>Lớp Negative là khó nhất: các điểm Negative rải khắp biểu đồ, không có cụm riêng và xen vào các loài cỏ dại. Mô hình vì vậy dễ nhầm giữa Negative và cỏ dại, nên precision và recall của lớp này được theo dõi riêng. Embedding đóng băng chưa tạo cụm tách biệt theo loài, nên fine-tune các tầng cuối là hướng đáng thử; đây là động cơ của thí nghiệm so sánh hai nhánh mô hình. Cần lưu ý silhouette chỉ đo độ gọn của cụm, không đo khả năng phân loại, nên hiệu quả thực sự được kiểm chứng bằng mô hình ở <a href="#mo-hinh">mục 5</a>. Việc một loài có nhiều cụm con cũng gợi ý thử augmentation.</p>
+
+<h3 id="anh-mau">3.7. Ảnh mẫu từng loài</h3>
+<figure class="chart report-figure fig-tall"><a href="assets/image_data/report/fig06-samples.jpg" target="_blank" rel="noopener noreferrer"><img alt="Bốn ảnh mẫu ngẫu nhiên của mỗi lớp" loading="lazy" src="assets/image_data/report/fig06-samples.jpg"/></a><figcaption>Hình 6: Bốn ảnh mẫu ngẫu nhiên của mỗi lớp</figcaption></figure>
+<p>Ảnh mẫu cho thấy nhiều ảnh có cây chỉ chiếm một phần khung hình, nền là đất, đá, lá khô hoặc cỏ khác; điều kiện ánh sáng cũng khác nhau rõ rệt, kể cả có bóng đổ. Một số ảnh Negative chứa cây xanh lá rộng không thuộc loài mục tiêu, giải thích vì sao lớp này phân tán trong không gian đặc trưng.</p>
+</div>
+
+<div class="notebook-markdown"><h2 id="chuan-bi">4. Chuẩn bị dữ liệu</h2>
+<h3 id="chia-ngau-nhien">4.1. Chia ngẫu nhiên có phân tầng</h3>
+<p>Cách chia thứ nhất gọi hàm <code>train_test_split</code> hai lần, với tham số <code>stratify=Species</code> và <code>random_state=42</code>: tách 80% train và 20% tạm, sau đó chia đôi phần tạm thành validation và test.</p>
+<p class="table-caption">Bảng 7: Kích thước các tập khi chia ngẫu nhiên có phân tầng</p>
+<div class="table-scroll"><table><thead><tr><th>Tập</th><th class="num">Số ảnh</th><th class="num">Tỉ lệ</th></tr></thead><tbody>
+<tr><td>Train</td><td class="num">14.007</td><td class="num">80,0%</td></tr>
+<tr><td>Validation</td><td class="num">1.751</td><td class="num">10,0%</td></tr>
+<tr><td>Test</td><td class="num">1.751</td><td class="num">10,0%</td></tr>
+</tbody></table></div>
+<figure class="chart report-figure"><a href="assets/image_data/report/fig07-random-split.png" target="_blank" rel="noopener noreferrer"><img alt="Phân bố các loài trên ba tập khi chia ngẫu nhiên có phân tầng" loading="lazy" src="assets/image_data/report/fig07-random-split.png"/></a><figcaption>Hình 7: Phân bố các loài trên ba tập khi chia ngẫu nhiên có phân tầng</figcaption></figure>
+<p>Phân tầng giữ tỉ lệ lớp gần như giống nhau ở cả ba tập (Negative khoảng 52%, mỗi loài cỏ dại khoảng 6%), nên kết quả trên validation và test ít bị ảnh hưởng bởi may rủi khi chia. Phân tầng không làm dữ liệu cân bằng hơn; vấn đề mất cân bằng được xử lý bằng Macro-F1 và thí nghiệm class weight. Mỗi ảnh chỉ thuộc một tập, nhưng cách chia này không ngăn được ảnh cùng phiên chụp nằm ở cả train và test.</p>
+
+<h3 id="chia-theo-phien">4.2. Chia theo phiên chụp</h3>
+<p>Cách chia thứ hai chia theo phiên thay vì theo từng ảnh: mọi ảnh của cùng một phiên luôn nằm trọn trong một tập. Quy trình gồm ba bước:</p>
+<ol>
+<li>Lập bảng 195 phiên; mỗi phiên được gắn “loài chính” là loài có nhiều ảnh nhất trong phiên (hòa thì theo tên loài để kết quả cố định).</li>
+<li>Chia các phiên theo tỉ lệ 80/10/10 bằng <code>train_test_split</code> có stratify theo loài chính, sau đó mỗi ảnh đi theo phiên của nó.</li>
+<li>Vì các phiên có kích thước rất khác nhau, một số seed cho tập val/test thiếu ảnh của vài loài. Notebook thử lần lượt seed 0, 1, 2, … và chọn seed đầu tiên mà ở cả validation lẫn test, loài nào cũng có ít nhất 30 ảnh. Seed được chọn là <strong>10</strong>.</li>
+</ol>
+<p class="table-caption">Bảng 8: Số ảnh từng loài khi chia theo phiên chụp (seed 10)</p>
+<div class="table-scroll"><table><thead><tr><th>Loài</th><th class="num">Train</th><th class="num">Validation</th><th class="num">Test</th></tr></thead><tbody>
+<tr><td>Chinee apple</td><td class="num">962</td><td class="num">59</td><td class="num">104</td></tr>
+<tr><td>Lantana</td><td class="num">854</td><td class="num">95</td><td class="num">115</td></tr>
+<tr><td>Negative</td><td class="num">7.800</td><td class="num">483</td><td class="num">823</td></tr>
+<tr><td>Parkinsonia</td><td class="num">832</td><td class="num">91</td><td class="num">108</td></tr>
+<tr><td>Parthenium</td><td class="num">930</td><td class="num">43</td><td class="num">49</td></tr>
+<tr><td>Prickly acacia</td><td class="num">901</td><td class="num">48</td><td class="num">113</td></tr>
+<tr><td>Rubber vine</td><td class="num">907</td><td class="num">56</td><td class="num">46</td></tr>
+<tr><td>Siam weed</td><td class="num">899</td><td class="num">115</td><td class="num">60</td></tr>
+<tr><td>Snake weed</td><td class="num">796</td><td class="num">50</td><td class="num">170</td></tr>
+<tr class="total"><td>Tổng</td><td class="num">14.881</td><td class="num">1.040</td><td class="num">1.588</td></tr>
+</tbody></table></div>
+<p>Cả 9 loài đều có mặt ở ba tập, loài ít ảnh nhất trong một tập có 43 ảnh (Parthenium ở validation). Notebook kiểm tra lại bằng <code>assert</code> rằng không phiên nào nằm ở hơn một tập. Đổi lại, kích thước và thành phần loài của validation/test không còn đều như cách chia ngẫu nhiên.</p>
+<h4>Đo mức rò rỉ của từng cách chia</h4>
+<p>Để định lượng rò rỉ, notebook tính tỉ lệ ảnh test có ít nhất một ảnh cùng phiên chụp (hoặc cùng MD5) trong tập train.</p>
+<p class="table-caption">Bảng 9: Mức rò rỉ giữa test và train của hai cách chia</p>
+<div class="table-scroll"><table><thead><tr><th>Cách chia</th><th class="num">Test cùng phiên với Train (%)</th><th class="num">Test trùng MD5 với Train (%)</th></tr></thead><tbody>
+<tr><td>Ngẫu nhiên</td><td class="num"><strong>99,94</strong></td><td class="num">0,00</td></tr>
+<tr><td>Theo phiên</td><td class="num">0,00</td><td class="num">0,00</td></tr>
+</tbody></table></div>
+<figure class="chart report-figure fig-narrow"><a href="assets/image_data/report/fig08-leakage.png" target="_blank" rel="noopener noreferrer"><img alt="Gần như toàn bộ ảnh test của cách chia ngẫu nhiên có ảnh cùng phiên trong train" loading="lazy" src="assets/image_data/report/fig08-leakage.png"/></a><figcaption>Hình 8: Gần như toàn bộ ảnh test của cách chia ngẫu nhiên có ảnh cùng phiên trong train</figcaption></figure>
+<p>Với cách chia ngẫu nhiên, 99,94% ảnh test có ảnh cùng phiên chụp trong tập train: cách chia này giữ đúng tỉ lệ lớp nhưng hoàn toàn không ngăn được rò rỉ theo phiên — một dạng rò rỉ dữ liệu phổ biến khiến kết quả đánh giá bị lạc quan quá mức. Với cách chia theo phiên, tỉ lệ này bằng 0. Hai cách chia được dùng song song: chia ngẫu nhiên cho so sánh hai nhánh và đánh giá class weight, augmentation; chia theo phiên cho đánh giá độ bền.</p>
+
+<h3 id="tien-xu-ly">4.3. Tiền xử lý và augmentation</h3>
+<p>Ảnh được đọc qua lớp <code>DeepWeedsDataset</code> (kế thừa <code>torch.utils.data.Dataset</code> của PyTorch): mỗi phần tử trả về ảnh đã biến đổi và nhãn số; hàm <code>make_loader</code> tạo <code>DataLoader</code> với batch size 64. Ba phép biến đổi được định nghĩa:</p>
+<p class="table-caption">Bảng 10: Các transform dùng trong notebook</p>
+<div class="table-scroll"><table><thead><tr><th>Transform</th><th>Dùng cho</th><th>Các bước</th></tr></thead><tbody>
+<tr><td><code>eval_transform</code></td><td>Val, test, trích đặc trưng</td><td>Resize cạnh ngắn về 232 → cắt giữa 224×224 → tensor → chuẩn hóa ImageNet</td></tr>
+<tr><td><code>train_transform_plain</code></td><td>Train không augmentation</td><td>Giống hệt <code>eval_transform</code> (mốc so sánh khi đánh giá augmentation)</td></tr>
+<tr><td><code>train_transform_aug</code></td><td>Train có augmentation</td><td>Các phép ngẫu nhiên ở bảng dưới → tensor → chuẩn hóa</td></tr>
+</tbody></table></div>
+<p class="table-caption">Bảng 11: Các phép augmentation và mục tiêu</p>
+<div class="table-scroll"><table><thead><tr><th>Phép biến đổi</th><th>Mục tiêu</th></tr></thead><tbody>
+<tr><td><code>RandomResizedCrop(224, scale=(0.6, 1.0))</code></td><td>Mô phỏng khoảng cách chụp khác nhau và cây lệch khỏi tâm; chỉ cắt từ 60% diện tích trở lên để không mất phần cây nhỏ.</td></tr>
+<tr><td><code>RandomHorizontalFlip</code>, <code>RandomVerticalFlip</code></td><td>Ảnh chụp từ trên xuống nên lật trái-phải hay trên-dưới vẫn hợp lệ; mô hình không phụ thuộc hướng lá.</td></tr>
+<tr><td><code>ColorJitter(brightness=0.3, contrast=0.3, saturation=0.2)</code></td><td>Độ sáng khác nhau nhiều giữa các ảnh và có thể đến từ điều kiện chụp; buộc mô hình không dựa vào độ sáng để đoán loài.</td></tr>
+<tr><td>Không dùng xoay màu (hue)</td><td>Màu xanh lá của cây là thông tin thật.</td></tr>
+</tbody></table></div>
+<figure class="chart report-figure"><a href="assets/image_data/report/fig09-augmentation.jpg" target="_blank" rel="noopener noreferrer"><img alt="Một ảnh Lantana gốc và 5 phiên bản sau augmentation" loading="lazy" src="assets/image_data/report/fig09-augmentation.jpg"/></a><figcaption>Hình 9: Một ảnh Lantana gốc và 5 phiên bản sau augmentation</figcaption></figure>
+<p>Chuẩn hóa dùng mean = (0,485; 0,456; 0,406) và std = (0,229; 0,224; 0,225) của ImageNet, không tính từ tập train của DeepWeeds, vì ResNet50 được huấn luyện với đúng các giá trị này. Do các giá trị đến từ ImageNet, bước chuẩn hóa không gây rò rỉ thông tin từ validation hay test.</p>
+
+<h3 id="trich-dac-trung">4.4. Trích đặc trưng ResNet50 đóng băng</h3>
+<p>ResNet50 pretrained (<code>IMAGENET1K_V2</code>) được dùng như một hàm cố định: thay lớp <code>fc</code> bằng <code>nn.Identity()</code>, đóng băng toàn bộ tham số (<code>requires_grad_(False)</code>) và đặt chế độ <code>eval()</code> để BatchNorm dùng thống kê cố định. Mỗi ảnh đi qua mạng với <code>eval_transform</code> cho ra một vector 2048 số. Đặc trưng chỉ cần trích một lần cho toàn bộ 17.509 ảnh (ma trận 17.509 × 2048) và được lưu ra <code>resnet50_features.npy</code>; mọi classifier Scikit-learn ở nhánh A và cả hai cách chia đều cắt lại ma trận này theo vị trí hàng. Notebook kiểm tra số hàng của ma trận đặc trưng khớp số ảnh trong bảng nhãn để bảo đảm hàng thứ i ứng đúng ảnh thứ i.</p>
+</div>
+
+<div class="notebook-markdown"><h2 id="mo-hinh">5. Phân tích và mô hình hóa</h2>
+<p>Hình 10 tóm tắt hai nhánh mô hình. Cả hai dùng chung backbone ResNet50 pretrained và chung cách chia dữ liệu, chỉ khác ở chỗ backbone có được cập nhật hay không.</p>
+<figure class="chart pipeline-figure">
+<div class="pipeline">
+<div class="pipe-shared"><span class="pipe-box">Ảnh 256 × 256</span><span class="pipe-arrow">→</span><span class="pipe-box">Transform<br/>224 × 224</span></div>
+<div class="pipe-branches">
+<div class="pipe-row"><span class="pipe-tag">Nhánh A</span><span class="pipe-box">ResNet50 đóng băng<br/>→ vector 2048</span><span class="pipe-arrow">→</span><span class="pipe-box">StandardScaler<br/>+ LR / SVM / kNN</span><span class="pipe-arrow">→</span><span class="pipe-box pipe-out">9 lớp</span></div>
+<div class="pipe-row"><span class="pipe-tag">Nhánh B</span><span class="pipe-box">ResNet50: đóng băng<br/>conv1–layer3, mở layer4</span><span class="pipe-arrow">→</span><span class="pipe-box">Lớp fc mới<br/>2048 → 9</span><span class="pipe-arrow">→</span><span class="pipe-box pipe-out">9 lớp</span></div>
+</div>
+</div>
+<figcaption>Hình 10: Hai nhánh mô hình: A (feature extractor + Scikit-learn) và B (fine-tune nhẹ)</figcaption>
+</figure>
+
+<h3 id="nhanh-a">5.1. Nhánh A: đặc trưng đóng băng + Scikit-learn</h3>
+<p>Nhánh A huấn luyện ba loại classifier trên vector 2048 chiều, mỗi loại thử hai giá trị siêu tham số. Mọi mô hình là một <code>Pipeline</code> gồm <code>StandardScaler</code> (chuẩn hóa từng cột đặc trưng về trung bình 0, độ lệch chuẩn 1) và classifier; scaler chỉ học từ tập train. Cấu hình tốt nhất được chọn theo Macro-F1 trên validation của cách chia ngẫu nhiên.</p>
+<p class="table-caption">Bảng 12: Lưới siêu tham số của nhánh A</p>
+<div class="table-scroll"><table><thead><tr><th>Mô hình</th><th>Siêu tham số</th><th>Ý nghĩa</th></tr></thead><tbody>
+<tr><td>Logistic Regression</td><td>C = 0,1; 1,0</td><td>C nhỏ thì điều chuẩn mạnh, mô hình đơn giản hơn</td></tr>
+<tr><td>Linear SVM (LinearSVC)</td><td>C = 0,01; 0,1</td><td>Tìm siêu phẳng có lề lớn nhất, C có ý nghĩa tương tự</td></tr>
+<tr><td>k-Nearest Neighbors</td><td>k = 5; 15</td><td>Số láng giềng gần nhất bỏ phiếu, khoảng cách cosine</td></tr>
+</tbody></table></div>
+<p class="table-caption">Bảng 13: Nhánh A: kết quả trên validation (chia ngẫu nhiên), sắp theo Macro-F1</p>
+<div class="table-scroll"><table><thead><tr><th>Cấu hình</th><th class="num">Train (s)</th><th class="num">Macro-F1</th><th class="num">Accuracy</th><th class="num">Neg. Prec.</th><th class="num">Neg. Rec.</th></tr></thead><tbody>
+<tr><td>LogReg (C=0,1)</td><td class="num">26,1</td><td class="num"><strong>0,7966</strong></td><td class="num">0,8424</td><td class="num">0,8746</td><td class="num">0,9111</td></tr>
+<tr><td>LogReg (C=1,0)</td><td class="num">19,5</td><td class="num">0,7926</td><td class="num">0,8372</td><td class="num">0,8726</td><td class="num">0,9023</td></tr>
+<tr><td>LinearSVC (C=0,01)</td><td class="num">93,0</td><td class="num">0,7667</td><td class="num">0,8212</td><td class="num">0,8821</td><td class="num">0,8869</td></tr>
+<tr><td>LinearSVC (C=0,1)</td><td class="num">1.729,8</td><td class="num">0,7300</td><td class="num">0,7955</td><td class="num">0,8769</td><td class="num">0,8683</td></tr>
+<tr><td>kNN (k=15)</td><td class="num">0,4</td><td class="num">0,6938</td><td class="num">0,7784</td><td class="num">0,7756</td><td class="num">0,9407</td></tr>
+<tr><td>kNN (k=5)</td><td class="num">0,4</td><td class="num">0,6917</td><td class="num">0,7704</td><td class="num">0,8165</td><td class="num">0,8891</td></tr>
+</tbody></table></div>
+<figure class="chart report-figure"><a href="assets/image_data/report/fig11-branch-a-validation.png" target="_blank" rel="noopener noreferrer"><img alt="Nhánh A: Macro-F1 validation; hai mô hình tuyến tính vượt kNN" loading="lazy" src="assets/image_data/report/fig11-branch-a-validation.png"/></a><figcaption>Hình 11: Nhánh A: Macro-F1 validation; hai mô hình tuyến tính vượt kNN</figcaption></figure>
+<p>Logistic Regression với C = 0,1 tốt nhất (Macro-F1 0,7966), sát sau là C = 1,0 (0,7926). Hai họ mô hình tuyến tính đều hơn kNN khoảng 0,04–0,10, cho thấy embedding ResNet50 chứa đủ thông tin để một ranh giới tuyến tính tách phần lớn các loài. kNN với k = 15 có recall Negative cao nhất (0,9407) nhưng precision thấp nhất (0,7756): với 52% dữ liệu là Negative, láng giềng gần nhất của một ảnh thường là ảnh Negative nên kNN nghiêng về đoán Negative. Về chi phí, LinearSVC với C = 0,1 mất khoảng 29 phút mà vẫn kém Logistic Regression (khoảng 20–26 giây). <strong>Logistic Regression (C = 0,1) được chọn làm đại diện nhánh A.</strong></p>
+
+<h3 id="nhanh-b">5.2. Nhánh B: fine-tune nhẹ ResNet50</h3>
+<p>Nhánh B thực hiện fine-tune nhẹ đúng như mục 4.4 của đề cho phép:</p>
+<ul>
+<li>Đóng băng phần đầu của ResNet50 (<code>conv1</code>, <code>layer1</code>, <code>layer2</code>, <code>layer3</code>) và mở khóa khối cuối <code>layer4</code>.</li>
+<li>Thay lớp phân loại 1000 lớp ImageNet bằng lớp <code>nn.Linear(2048, 9)</code> mới.</li>
+<li>Optimizer AdamW với hai nhóm tham số: learning rate 10<sup>−4</sup> cho <code>layer4</code> để không phá đặc trưng pretrained, 10<sup>−3</sup> cho lớp mới vì lớp này học từ đầu; weight decay 10<sup>−4</sup>.</li>
+<li>Huấn luyện 4 epoch với mixed precision (FP16) trên GPU Tesla T4. Sau mỗi epoch đo Macro-F1 trên validation và giữ lại trọng số của epoch tốt nhất.</li>
+<li>Trong khi train, các khối đóng băng được giữ ở chế độ <code>eval()</code> thông qua hàm <code>set_finetune_train_mode</code>, vì ở chế độ train BatchNorm vẫn tự cập nhật thống kê trung bình/phương sai dù tham số đã đóng băng.</li>
+</ul>
+<p>Ở cấu hình cơ bản, nhánh B không dùng class weight và không dùng augmentation, để so sánh công bằng với nhánh A.</p>
+<p class="table-caption">Bảng 14: Lịch sử huấn luyện nhánh B cơ bản</p>
+<div class="table-scroll"><table><thead><tr><th class="num">Epoch</th><th class="num">Train loss</th><th class="num">Macro-F1 val</th><th class="num">Thời gian</th></tr></thead><tbody>
+<tr><td class="num">1</td><td class="num">0,6663</td><td class="num">0,8735</td><td class="num">31 s</td></tr>
+<tr><td class="num">2</td><td class="num">0,1233</td><td class="num">0,9016</td><td class="num">30 s</td></tr>
+<tr><td class="num">3</td><td class="num">0,0240</td><td class="num">0,8985</td><td class="num">29 s</td></tr>
+<tr><td class="num">4</td><td class="num">0,0074</td><td class="num"><strong>0,9081</strong></td><td class="num">30 s</td></tr>
+</tbody></table></div>
+<figure class="chart report-figure"><a href="assets/image_data/report/fig12-branch-b-history.png" target="_blank" rel="noopener noreferrer"><img alt="Nhánh B cơ bản: train loss giảm rất nhanh trong khi Macro-F1 validation dao động" loading="lazy" src="assets/image_data/report/fig12-branch-b-history.png"/></a><figcaption>Hình 12: Nhánh B cơ bản: train loss giảm rất nhanh trong khi Macro-F1 validation dao động</figcaption></figure>
+<p>Mở khóa <code>layer4</code> đưa Macro-F1 validation lên <strong>0,9081</strong>, cao hơn nhánh A khoảng 0,11 (0,7966); precision và recall của Negative cũng tăng (0,9378 và 0,9594). Train loss giảm từ 0,666 xuống 0,007 sau 4 epoch, trong khi Macro-F1 validation dao động (0,874 → 0,902 → 0,899 → 0,908): mô hình gần như thuộc lòng tập train từ epoch 2–3. Đây là lý do cần giữ epoch tốt nhất theo validation và là động cơ để thử augmentation.</p>
+
+<h3 id="class-weight-aug">5.3. Class weight và augmentation</h3>
+<p>Mục này kiểm tra hai kỹ thuật xuất phát từ phát hiện EDA:</p>
+<ul>
+<li><strong>Class weight:</strong> lớp Negative chiếm khoảng 52% dữ liệu. Trọng số mỗi lớp được tính theo công thức \(w_c = N/(K \cdot N_c)\), giống <code>class_weight="balanced"</code> của Scikit-learn. Trên train của cách chia ngẫu nhiên, trọng số của Negative chỉ khoảng 0,21, trong khi mỗi loài cỏ dại khoảng 1,8. Thử trên cả hai nhánh: Scikit-learn dùng <code>class_weight="balanced"</code>, PyTorch dùng <code>CrossEntropyLoss(weight=...)</code>.</li>
+<li><strong>Augmentation:</strong> chỉ thử trên nhánh B, vì với backbone đóng băng, đặc trưng đã được trích sẵn một lần nên augmentation không thay đổi được đầu vào của classifier.</li>
+</ul>
+<p class="table-caption">Bảng 15: So sánh các cấu hình trên validation (chia ngẫu nhiên)</p>
+<div class="table-scroll"><table><thead><tr><th>Mô hình</th><th class="num">Macro-F1</th><th class="num">Accuracy</th><th class="num">Neg. Prec.</th><th class="num">Neg. Rec.</th></tr></thead><tbody>
+<tr><td>A: LogReg (0,1)</td><td class="num">0,7966</td><td class="num">0,8424</td><td class="num">0,8746</td><td class="num">0,9111</td></tr>
+<tr><td>A: LogReg (0,1) + class weight</td><td class="num">0,7965</td><td class="num">0,8355</td><td class="num">0,9195</td><td class="num">0,8529</td></tr>
+<tr><td>B: fine-tune</td><td class="num"><strong>0,9081</strong></td><td class="num"><strong>0,9269</strong></td><td class="num">0,9378</td><td class="num"><strong>0,9594</strong></td></tr>
+<tr><td>B: fine-tune + class weight</td><td class="num">0,8941</td><td class="num">0,9103</td><td class="num">0,9669</td><td class="num">0,8979</td></tr>
+<tr><td>B: fine-tune + class weight + aug</td><td class="num">0,9031</td><td class="num">0,9126</td><td class="num"><strong>0,9733</strong></td><td class="num">0,8814</td></tr>
+</tbody></table></div>
+<figure class="chart report-figure fig-stack fig-pair"><div class="fig-grid"><a href="assets/image_data/report/fig13a-history-cw.png" target="_blank" rel="noopener noreferrer"><img alt="Lịch sử huấn luyện nhánh B + class weight (trên) và + class weight + augmentation (dưới)" loading="lazy" src="assets/image_data/report/fig13a-history-cw.png"/></a><a href="assets/image_data/report/fig13b-history-cw-aug.png" target="_blank" rel="noopener noreferrer"><img alt="Lịch sử huấn luyện nhánh B + class weight (trên) và + class weight + augmentation (dưới)" loading="lazy" src="assets/image_data/report/fig13b-history-cw-aug.png"/></a></div><figcaption>Hình 13: Lịch sử huấn luyện nhánh B + class weight (trên) và + class weight + augmentation (dưới)</figcaption></figure>
+<figure class="chart report-figure"><a href="assets/image_data/report/fig14-cw-aug-validation.png" target="_blank" rel="noopener noreferrer"><img alt="Class weight và augmentation trên validation: class weight đổi recall Negative lấy precision, Macro-F1 gần như không đổi" loading="lazy" src="assets/image_data/report/fig14-cw-aug-validation.png"/></a><figcaption>Hình 14: Class weight và augmentation trên validation: class weight đổi recall Negative lấy precision, Macro-F1 gần như không đổi</figcaption></figure>
+<p>Trên validation, class weight gần như không làm tăng Macro-F1 (nhánh A 0,7966 → 0,7965; nhánh B 0,9081 → 0,8941). Tác dụng chính là dịch chuyển lỗi: precision của Negative tăng (A: 0,875 → 0,920; B: 0,938 → 0,967) nhưng recall giảm (A: 0,911 → 0,853; B: 0,959 → 0,898), tức mô hình ít đoán Negative hơn và chấp nhận báo nhầm cỏ dại nhiều hơn. Thêm augmentation trên nền class weight tăng Macro-F1 từ 0,8941 lên 0,9031, và train loss ở epoch cuối còn 0,180 thay vì 0,012: mô hình bớt thuộc lòng tập train.</p>
+<p>Theo validation, cấu hình tốt nhất của mỗi nhánh là cấu hình không class weight, không augmentation (A: 0,7966; B: 0,9081). Hai cấu hình này được dùng cho thí nghiệm chia theo phiên chụp. Cần lưu ý chênh lệch giữa các cấu hình nhánh B không quá 0,014, gần bằng mức dao động khoảng 0,01 giữa các epoch 2–4 của nhánh B cơ bản.</p>
+
+<h3 id="phien-chua-thay">5.4. Đánh giá trên phiên chụp chưa thấy</h3>
+<p>Thí nghiệm này lấy cấu hình tốt nhất của mỗi nhánh (theo validation ở mục trước) và huấn luyện lại từ đầu trên cách chia theo phiên chụp. Siêu tham số giữ nguyên, chỉ đổi dữ liệu; mức tụt Macro-F1 cho biết phần điểm nào đến từ việc mô hình “đã gặp phiên chụp đó”.</p>
+<p class="table-caption">Bảng 16: Kết quả validation khi chia theo phiên chụp</p>
+<div class="table-scroll"><table><thead><tr><th>Mô hình</th><th class="num">Macro-F1</th><th class="num">Accuracy</th><th class="num">Neg. Prec.</th><th class="num">Neg. Rec.</th></tr></thead><tbody>
+<tr><td>A tốt nhất (theo phiên)</td><td class="num">0,6587</td><td class="num">0,7558</td><td class="num">0,7838</td><td class="num">0,9006</td></tr>
+<tr><td>B tốt nhất (theo phiên)</td><td class="num">0,7770</td><td class="num">0,8510</td><td class="num">0,8530</td><td class="num">0,9731</td></tr>
+</tbody></table></div>
+<figure class="chart report-figure"><a href="assets/image_data/report/fig15-session-history.png" target="_blank" rel="noopener noreferrer"><img alt="Nhánh B tốt nhất huấn luyện trên cách chia theo phiên; epoch 3 tốt nhất (0,7770)" loading="lazy" src="assets/image_data/report/fig15-session-history.png"/></a><figcaption>Hình 15: Nhánh B tốt nhất huấn luyện trên cách chia theo phiên; epoch 3 tốt nhất (0,7770)</figcaption></figure>
+<p>Khi validation gồm các phiên mô hình chưa từng thấy, Macro-F1 giảm mạnh ở cả hai nhánh: nhánh A từ 0,7966 xuống 0,6587, nhánh B từ 0,9081 xuống 0,7770. Nhánh B vẫn hơn nhánh A khoảng 0,12. Do tập validation theo phiên nhỏ hơn (1.040 ảnh) và có thành phần loài khác, con số chính thức để so sánh là kết quả trên test ở mục tiếp theo.</p>
+</div>
+
+<div class="notebook-markdown"><h2 id="danh-gia-test">6. Đánh giá trên tập test</h2>
+<p>Mỗi mô hình được đánh giá đúng một lần trên tập test của cách chia mà nó được huấn luyện. Với mô hình fine-tune, notebook kiểm tra nhãn trả về từ <code>DataLoader</code> khớp với thứ tự ảnh trong bảng để chắc chắn dự đoán không bị xáo trộn.</p>
+<p class="table-caption">Bảng 17: Kết quả trên tập test của mọi mô hình</p>
+<div class="table-scroll"><table><thead><tr><th>Mô hình</th><th>Cách chia</th><th class="num">Macro-F1</th><th class="num">Accuracy</th><th class="num">Neg. Prec.</th><th class="num">Neg. Rec.</th></tr></thead><tbody>
+<tr><td>A: LogReg (0,1)</td><td>Ngẫu nhiên</td><td class="num">0,7892</td><td class="num">0,8350</td><td class="num">0,8606</td><td class="num">0,9088</td></tr>
+<tr><td>A: LogReg (0,1) + class weight</td><td>Ngẫu nhiên</td><td class="num">0,7951</td><td class="num">0,8350</td><td class="num">0,9017</td><td class="num">0,8670</td></tr>
+<tr><td>B: fine-tune</td><td>Ngẫu nhiên</td><td class="num">0,8858</td><td class="num">0,9109</td><td class="num">0,9180</td><td class="num"><strong>0,9593</strong></td></tr>
+<tr><td>B: fine-tune + class weight</td><td>Ngẫu nhiên</td><td class="num">0,8805</td><td class="num">0,9006</td><td class="num">0,9556</td><td class="num">0,8978</td></tr>
+<tr><td>B: fine-tune + class weight + aug</td><td>Ngẫu nhiên</td><td class="num"><strong>0,8984</strong></td><td class="num"><strong>0,9121</strong></td><td class="num"><strong>0,9759</strong></td><td class="num">0,8890</td></tr>
+<tr><td>A tốt nhất</td><td>Theo phiên</td><td class="num">0,6421</td><td class="num">0,7009</td><td class="num">0,7899</td><td class="num">0,7631</td></tr>
+<tr><td>B tốt nhất</td><td>Theo phiên</td><td class="num">0,7626</td><td class="num">0,7997</td><td class="num">0,8834</td><td class="num">0,8287</td></tr>
+</tbody></table></div>
+
+<h3 id="cau-hoi-1">6.1. Fine-tune nhẹ ResNet50 có phân loại tốt hơn dùng ResNet50 đóng băng kết hợp Logistic Regression không?</h3>
+<p>Cặp so sánh công bằng là A: Logistic Regression (C = 0,1) và B: fine-tune cơ bản, cả hai đều không class weight, không augmentation, trên cùng tập test 1.751 ảnh.</p>
+<p class="table-caption">Bảng 18: F1 từng loài trên test, sắp theo mức cải thiện của nhánh B</p>
+<div class="table-scroll"><table><thead><tr><th>Loài</th><th class="num">F1 nhánh A</th><th class="num">F1 nhánh B</th><th class="num">Chênh lệch (B − A)</th></tr></thead><tbody>
+<tr><td>Chinee apple</td><td class="num">0,6220</td><td class="num">0,7736</td><td class="num">+0,1516</td></tr>
+<tr><td>Rubber vine</td><td class="num">0,8218</td><td class="num">0,9608</td><td class="num">+0,1390</td></tr>
+<tr><td>Snake weed</td><td class="num">0,6596</td><td class="num">0,7979</td><td class="num">+0,1384</td></tr>
+<tr><td>Parthenium</td><td class="num">0,7551</td><td class="num">0,8526</td><td class="num">+0,0975</td></tr>
+<tr><td>Lantana</td><td class="num">0,8077</td><td class="num">0,8986</td><td class="num">+0,0909</td></tr>
+<tr><td>Siam weed</td><td class="num">0,8186</td><td class="num">0,8952</td><td class="num">+0,0766</td></tr>
+<tr><td>Parkinsonia</td><td class="num">0,8878</td><td class="num">0,9565</td><td class="num">+0,0687</td></tr>
+<tr><td>Negative</td><td class="num">0,8840</td><td class="num">0,9382</td><td class="num">+0,0542</td></tr>
+<tr><td>Prickly acacia</td><td class="num">0,8462</td><td class="num">0,8991</td><td class="num">+0,0529</td></tr>
+<tr class="total"><td>Macro-F1</td><td class="num">0,7892</td><td class="num">0,8858</td><td class="num">+0,0966</td></tr>
+</tbody></table></div>
+<figure class="chart report-figure"><a href="assets/image_data/report/fig16-f1-per-species.png" target="_blank" rel="noopener noreferrer"><img alt="F1 từng loài trên test: fine-tune tăng F1 ở cả 9 lớp, nhiều nhất ở Chinee apple, Rubber vine và Snake weed" loading="lazy" src="assets/image_data/report/fig16-f1-per-species.png"/></a><figcaption>Hình 16: F1 từng loài trên test: fine-tune tăng F1 ở cả 9 lớp, nhiều nhất ở Chinee apple, Rubber vine và Snake weed</figcaption></figure>
+<figure class="chart report-figure"><a href="assets/image_data/report/fig17-confusion-matrices.png" target="_blank" rel="noopener noreferrer"><img alt="Confusion matrix chuẩn hóa theo hàng trên test (chia ngẫu nhiên): nhánh A (trái) và nhánh B (phải)" loading="lazy" src="assets/image_data/report/fig17-confusion-matrices.png"/></a><figcaption>Hình 17: Confusion matrix chuẩn hóa theo hàng trên test (chia ngẫu nhiên): nhánh A (trái) và nhánh B (phải)</figcaption></figure>
+<p>Fine-tune <code>layer4</code> đạt Macro-F1 <strong>0,8858</strong>, cao hơn nhánh A (0,7892) <strong>0,0966</strong>. Cả 9 lớp đều tăng F1; tăng nhiều nhất ở Chinee apple (+0,152, từ 0,622 lên 0,774), Rubber vine (+0,139) và Snake weed (+0,138); ít nhất ở Prickly acacia (+0,053) và Negative (+0,054), là hai lớp vốn đã tốt ở nhánh A.</p>
+<p>Confusion matrix (mỗi hàng là một loài thật, đường chéo là recall) cho thấy lỗi phổ biến nhất ở cả hai nhánh là cỏ dại bị đoán thành Negative (cột cuối). Ở nhánh A, 24% ảnh Chinee apple, 24% Snake weed và 23% Parthenium bị đoán là Negative; fine-tune giảm các tỉ lệ này còn 19%, 16% và 12%. Chinee apple và Snake weed còn nhầm qua lại với nhau (nhánh A: 10% ảnh Chinee apple bị đoán là Snake weed; nhánh B: 6%). Dự đoán ở phần EDA rằng Parkinsonia và Prickly acacia dễ nhầm nhau hầu như không xảy ra (tối đa 4% ở nhánh A, 2% ở nhánh B, xét cả hai chiều nhầm); ngược lại, nhánh B có 7% ảnh Parthenium bị đoán thành Prickly acacia.</p>
+
+<h3 id="cau-hoi-2">6.2. Trọng số lớp (class weight) và tăng cường dữ liệu (augmentation) có làm tăng Macro-F1 không?</h3>
+<figure class="chart report-figure"><a href="assets/image_data/report/fig18-cw-aug-test.png" target="_blank" rel="noopener noreferrer"><img alt="Class weight và augmentation trên test: augmentation đưa nhánh B lên 0,898, đổi lại recall Negative giảm" loading="lazy" src="assets/image_data/report/fig18-cw-aug-test.png"/></a><figcaption>Hình 18: Class weight và augmentation trên test: augmentation đưa nhánh B lên 0,898, đổi lại recall Negative giảm</figcaption></figure>
+<p>Trên test, class weight thay đổi Macro-F1 rất ít: nhánh A +0,0059 (0,7892 → 0,7951), nhánh B −0,0054 (0,8858 → 0,8805). Cũng như trên validation, nó đổi recall của Negative lấy precision (nhánh B: precision 0,918 → 0,956, recall 0,959 → 0,898). Thêm augmentation vào nhánh B (đã có class weight) tăng Macro-F1 từ 0,8805 lên <strong>0,8984</strong>, là mức cao nhất trên test; precision của Negative đạt 0,976 nhưng recall giảm còn 0,889.</p>
+<p>Kết quả test không hoàn toàn thống nhất với validation: trên validation, B cơ bản (0,9081) nhỉnh hơn B + class weight + aug (0,9031), còn trên test thứ tự đảo ngược (0,8858 so với 0,8984). Các chênh lệch này chỉ khoảng 0,005–0,02 và mỗi cấu hình chỉ chạy với một seed, nên chưa đủ cơ sở để khẳng định cấu hình nào tốt hơn một cách chắc chắn.</p>
+
+<h3 id="cau-hoi-3">6.3. Mô hình có còn nhận diện tốt ảnh từ các phiên chụp chưa từng thấy khi huấn luyện không?</h3>
+<p class="table-caption">Bảng 19: Macro-F1 test khi chia ngẫu nhiên so với chia theo phiên</p>
+<div class="table-scroll"><table><thead><tr><th>Nhánh</th><th>Cấu hình</th><th class="num">Ngẫu nhiên</th><th class="num">Theo phiên</th><th class="num">Mức tụt</th></tr></thead><tbody>
+<tr><td>A</td><td>LogReg (0,1)</td><td class="num">0,7892</td><td class="num">0,6421</td><td class="num">0,1471</td></tr>
+<tr><td>B</td><td>fine-tune</td><td class="num">0,8858</td><td class="num">0,7626</td><td class="num">0,1233</td></tr>
+</tbody></table></div>
+<figure class="chart report-figure fig-narrow"><a href="assets/image_data/report/fig19-session-split-test.png" target="_blank" rel="noopener noreferrer"><img alt="Chia theo phiên chụp: cả hai nhánh tụt 0,12–0,15 Macro-F1 khi gặp phiên chụp mới, nhánh B vẫn dẫn trước" loading="lazy" src="assets/image_data/report/fig19-session-split-test.png"/></a><figcaption>Hình 19: Chia theo phiên chụp: cả hai nhánh tụt 0,12–0,15 Macro-F1 khi gặp phiên chụp mới, nhánh B vẫn dẫn trước</figcaption></figure>
+<p>Khi tập test gồm các phiên chụp mô hình chưa thấy, Macro-F1 giảm 0,147 ở nhánh A (0,789 → 0,642) và 0,123 ở nhánh B (0,886 → 0,763). Nhánh B vẫn hơn nhánh A khoảng 0,12 và tụt ít hơn một chút. Recall của Negative giảm rõ (nhánh B: 0,959 → 0,829), tức trên phiên mới mô hình nhầm nền thành cỏ dại nhiều hơn. Kết quả này phù hợp với rủi ro đã thấy ở bảng Loài × Ngày: một phần điểm của cách chia ngẫu nhiên có thể đến từ việc nhận ra bối cảnh chụp quen thuộc. Tuy nhiên, hai tập test khác nhau về kích thước và thành phần loài, nên chưa thể quy toàn bộ mức giảm cho rò rỉ theo phiên.</p>
+
+<h3 id="phan-tich-loi">6.4. Phân tích lỗi của mô hình tốt nhất: các cặp loài bị nhầm nhiều nhất và quan sát ảnh bị đoán sai</h3>
+<p>Phân tích lỗi dùng mô hình có Macro-F1 test cao nhất trên cách chia ngẫu nhiên, là <strong>B: fine-tune + class weight + aug (0,8984)</strong>. Mô hình đoán sai <strong>154/1.751 ảnh (8,8%)</strong>.</p>
+<p class="table-caption">Bảng 20: 10 cặp nhầm lẫn nhiều nhất của mô hình tốt nhất trên test</p>
+<div class="table-scroll"><table><thead><tr><th>Loài thật</th><th>Dự đoán</th><th class="num">Số ảnh</th><th class="num">% trên tổng lỗi</th></tr></thead><tbody>
+<tr><td>Negative</td><td>Rubber vine</td><td class="num">20</td><td class="num">13,0</td></tr>
+<tr><td>Negative</td><td>Lantana</td><td class="num">17</td><td class="num">11,0</td></tr>
+<tr><td>Negative</td><td>Parthenium</td><td class="num">17</td><td class="num">11,0</td></tr>
+<tr><td>Negative</td><td>Siam weed</td><td class="num">14</td><td class="num">9,1</td></tr>
+<tr><td>Negative</td><td>Chinee apple</td><td class="num">13</td><td class="num">8,4</td></tr>
+<tr><td>Chinee apple</td><td>Negative</td><td class="num">9</td><td class="num">5,8</td></tr>
+<tr><td>Negative</td><td>Prickly acacia</td><td class="num">8</td><td class="num">5,2</td></tr>
+<tr><td>Negative</td><td>Snake weed</td><td class="num">8</td><td class="num">5,2</td></tr>
+<tr><td>Chinee apple</td><td>Snake weed</td><td class="num">7</td><td class="num">4,5</td></tr>
+<tr><td>Negative</td><td>Parkinsonia</td><td class="num">4</td><td class="num">2,6</td></tr>
+</tbody></table></div>
+<figure class="chart report-figure"><a href="assets/image_data/report/fig20-misclassified.jpg" target="_blank" rel="noopener noreferrer"><img alt="12 ảnh test bị đoán sai bởi mô hình B + class weight + aug" loading="lazy" src="assets/image_data/report/fig20-misclassified.jpg"/></a><figcaption>Hình 20: 12 ảnh test bị đoán sai bởi mô hình B + class weight + aug</figcaption></figure>
+<p>Chỉ tính trong 10 cặp đầu, đã có 101/154 lỗi (65,6%) là ảnh Negative bị đoán thành một loài cỏ dại, nhiều nhất là Rubber vine (20 ảnh), Lantana và Parthenium (17 ảnh mỗi loài). Đây là mặt trái của class weight: trọng số của Negative chỉ khoảng 0,21 nên mô hình sẵn sàng đoán cỏ dại hơn. Chiều ngược lại ít hơn nhiều: nhiều nhất là Chinee apple với 9 ảnh bị đoán là Negative. Cặp Chinee apple → Snake weed (7 ảnh) khớp với cặp nhầm lẫn đã thấy trên confusion matrix.</p>
+<p>Quan sát trực tiếp các ảnh sai cho thấy: nhiều ảnh Negative có cây lá rộng màu xanh, trông giống cỏ dại mục tiêu; nhiều ảnh cỏ dại có cây nhỏ, lẫn trong nền cỏ khô dày hoặc bị bóng râm che phần lớn khung hình. Điều này khớp với EDA: Negative là lớp rất đa dạng và không tạo cụm riêng trong không gian đặc trưng, còn cây thường chỉ chiếm một phần nhỏ khung hình.</p>
+</div>
+
+<div class="notebook-markdown"><h2 id="tong-ket">7. Tổng kết và hướng mở rộng</h2>
+<h3 id="ket-luan">7.1. Kết luận cho ba nội dung đánh giá</h3>
+<p class="table-caption">Bảng 21: Tổng hợp Macro-F1 trên test của các so sánh chính</p>
+<div class="table-scroll"><table><thead><tr><th>Nội dung</th><th>So sánh (1 vs 2)</th><th class="num">Giá trị 1</th><th class="num">Giá trị 2</th><th class="num">Chênh lệch</th></tr></thead><tbody>
+<tr><td>Fine-tune vs đóng băng</td><td>B fine-tune vs A LogReg</td><td class="num">0,8858</td><td class="num">0,7892</td><td class="num">+0,0966</td></tr>
+<tr><td>Class weight (nhánh B)</td><td>B + cw vs B</td><td class="num">0,8805</td><td class="num">0,8858</td><td class="num">−0,0054</td></tr>
+<tr><td>Augmentation (nhánh B)</td><td>B + cw + aug vs B + cw</td><td class="num">0,8984</td><td class="num">0,8805</td><td class="num">+0,0179</td></tr>
+<tr><td>Class weight (nhánh A)</td><td>A + cw vs A</td><td class="num">0,7951</td><td class="num">0,7892</td><td class="num">+0,0059</td></tr>
+<tr><td>Theo phiên (nhánh A)</td><td>theo phiên vs ngẫu nhiên</td><td class="num">0,6421</td><td class="num">0,7892</td><td class="num">−0,1471</td></tr>
+<tr><td>Theo phiên (nhánh B)</td><td>theo phiên vs ngẫu nhiên</td><td class="num">0,7626</td><td class="num">0,8858</td><td class="num">−0,1233</td></tr>
+</tbody></table></div>
+<div class="interpretation"><p><strong>Fine-tune nhẹ có hơn đặc trưng đóng băng + Scikit-learn không? Có.</strong> Trên cùng tập test, fine-tune <code>layer4</code> đạt Macro-F1 0,8858 so với 0,7892 của Logistic Regression trên đặc trưng đóng băng (+0,0966). Cả 9 lớp đều tăng F1, nhiều nhất ở Chinee apple, Rubber vine và Snake weed — những loài mà nhánh A hay nhầm thành Negative.</p></div>
+<div class="interpretation"><p><strong>Class weight và augmentation có giúp không?</strong> Class weight không cải thiện Macro-F1 (nhánh A +0,006, nhánh B −0,005); nó chỉ đổi recall của Negative lấy precision. Augmentation có ích trên test: thêm vào nhánh B (đã có class weight) tăng Macro-F1 từ 0,8805 lên 0,8984, mức cao nhất trong bài, và giảm overfitting (train loss cuối 0,18 thay vì 0,01). Tuy nhiên trên validation, B cơ bản lại nhỉnh hơn; với chênh lệch chỉ khoảng 0,005–0,02 và một seed, kết luận này cần được kiểm chứng thêm.</p></div>
+<div class="interpretation"><p><strong>Kết quả có giữ được khi chia theo phiên chụp không? Không giữ được hoàn toàn.</strong> Khi test gồm các phiên chưa thấy, Macro-F1 giảm 0,147 ở nhánh A và 0,123 ở nhánh B. Mức giảm 12–15 điểm phần trăm này có thể phần lớn đến từ việc ở cách chia ngẫu nhiên, 99,94% ảnh test có ảnh cùng phiên trong train. Tuy nhiên, hai tập test khác nhau về kích thước và thành phần loài, nên chưa thể quy toàn bộ mức giảm cho rò rỉ theo phiên. Fine-tune vẫn hơn đặc trưng đóng băng khoảng 0,12 trong điều kiện khó này, nên kết luận fine-tune tốt hơn đặc trưng đóng băng vẫn đứng vững.</p></div>
+
+<h3 id="han-che">7.2. Hạn chế</h3>
+<ul>
+<li>Mỗi cấu hình chỉ chạy với một seed; chênh lệch dưới khoảng 0,02 có thể do ngẫu nhiên, và validation với test không thống nhất về cấu hình tốt nhất của nhánh B.</li>
+<li>Fine-tune chỉ 4 epoch và chỉ mở <code>layer4</code>; mô hình đã gần như thuộc lòng tập train từ epoch 2–3.</li>
+<li>Phiên chụp được định nghĩa theo giờ: ảnh test vẫn có thể cùng ngày hoặc cùng mùa với ảnh train, nên mức tụt khi chia theo phiên có thể vẫn lạc quan hơn khi gặp một mùa hoàn toàn mới. Đặc biệt, lớp Negative chủ yếu được chụp từ tháng 12/2017 đến tháng 3/2018.</li>
+<li>Hai tập test (ngẫu nhiên và theo phiên) có kích thước và thành phần loài khác nhau, nên so sánh giữa hai cách chia chỉ mang tính tương đối.</li>
+<li>Siêu tham số được chọn trên cách chia ngẫu nhiên rồi giữ nguyên cho cách chia theo phiên.</li>
+<li>LinearSVC (C = 0,1) mất gần 29 phút mà không tốt hơn Logistic Regression, làm tăng đáng kể thời gian chạy notebook.</li>
+</ul>
+
+<h3 id="huong-mo-rong">7.3. Hướng mở rộng</h3>
+<ul>
+<li>Lặp lại mỗi cấu hình với ít nhất 3 seed để có trung bình và độ lệch chuẩn; thử các backbone khác trong đề (MobileNetV3, ViT-B/16).</li>
+<li>Chia theo ngày hoặc theo mùa để đo độ bền khắt khe hơn; chọn siêu tham số trực tiếp trên validation theo phiên.</li>
+<li>Thử đặc trưng thủ công bằng OpenCV (HOG, LBP, GLCM) làm mốc thấp hơn cho nhánh A.</li>
+<li>Điều chỉnh ngưỡng quyết định cho lớp Negative thay vì class weight để cân bằng precision và recall theo nhu cầu ứng dụng phun thuốc.</li>
+</ul>
+</div>
+
+<div class="notebook-markdown"><h2 id="moi-truong">8. Môi trường và khả năng tái lập</h2>
+<p class="table-caption">Bảng 22: Môi trường chạy notebook</p>
+<div class="table-scroll"><table><thead><tr><th>Thành phần</th><th>Phiên bản</th></tr></thead><tbody>
+<tr><td>Python</td><td>3.13.18</td></tr>
+<tr><td>NumPy / Pandas</td><td>2.4.6 / 2.2.3</td></tr>
+<tr><td>Scikit-learn</td><td>1.6.1</td></tr>
+<tr><td>PyTorch / Torchvision</td><td>2.14.1+cu130 / 0.29.1+cu130</td></tr>
+<tr><td>OpenCV</td><td>4.14.0</td></tr>
+<tr><td>GPU</td><td>Tesla T4 (Google Colab)</td></tr>
+<tr><td>Seed</td><td>42 (seed chia theo phiên: 10)</td></tr>
+</tbody></table></div>
+<p>Các bảng kết quả được notebook lưu ra thư mục <code>output/</code>: <code>ket_qua_validation.csv</code>, <code>ket_qua_test.csv</code>, <code>do_ben_theo_phien.csv</code> và <code>tra_loi_cau_hoi.csv</code>. Mã nguồn đầy đủ nằm trong notebook <code>DeepWeeds_Image_Classification_colab_final.ipynb</code>, chạy được bằng Run all trên Google Colab. Mọi bảng và hình trong báo cáo được lấy từ kết quả đã lưu của notebook; số thập phân được làm tròn khi trình bày.</p>
+</div>
+
+<div class="notebook-markdown"><h2 id="tai-lieu">Tài liệu tham khảo</h2>
+<ol class="references">
+<li>A. Olsen, D. A. Konovalov, B. Philippa, P. Ridd, J. C. Wood, J. Johns, W. Banks, B. Girgenti, O. Kenny, J. Whinney, B. Calvert, M. Rahimi Azghadi, and R. D. White, “DeepWeeds: A multiclass weed species image dataset for deep learning,” <em>Scientific Reports</em>, vol. 9, no. 1, Art. no. 2058, 2019. doi: <a href="https://doi.org/10.1038/s41598-018-38343-3" rel="noopener noreferrer" target="_blank">10.1038/s41598-018-38343-3</a>.</li>
+<li>A. Olsen, “DeepWeeds: dataset and source code,” GitHub repository, 2019. [Online]. Available: <a href="https://github.com/AlexOlsen/DeepWeeds" rel="noopener noreferrer" target="_blank">https://github.com/AlexOlsen/DeepWeeds</a></li>
+<li>D. M. Woebbecke, G. E. Meyer, K. Von Bargen, and D. A. Mortensen, “Color indices for weed identification under various soil, residue, and lighting conditions,” <em>Transactions of the ASAE</em>, vol. 38, no. 1, pp. 259–269, 1995.</li>
+</ol>
+</div>
+</div>
+<footer class="report-footer"><strong>Tài liệu và notebook</strong><div class="footer-downloads"><a href="assets/image_data/G8_Image_Report.pdf" rel="noopener noreferrer" target="_blank">Báo cáo PDF</a><a href="https://colab.research.google.com/drive/1eqZ8ntPa9YFPnnwjWagouVwionhFO89f?usp=sharing" rel="noopener noreferrer" target="_blank">Notebook Colab</a><a href="https://github.com/AlexOlsen/DeepWeeds" rel="noopener noreferrer" target="_blank">Dữ liệu DeepWeeds</a></div><p>Nội dung, bảng và hình lấy từ báo cáo PDF của nhóm G8 (Học kỳ 261).</p></footer>
+</main><script>
+(() => {
+ const root=document.documentElement;
+ const language=root.lang;
+ try { root.dataset.theme=localStorage.getItem('g8-report-theme') || 'light'; } catch (_) {}
+ const updateTheme=()=>document.querySelectorAll('[data-theme-toggle]').forEach(button=>{
+  const label=button.querySelector('[data-theme-label]') || button;
+  const dark=root.dataset.theme==='dark';
+  label.textContent=dark?'Light':'Dark';
+  button.title=dark?'Switch to light theme':'Switch to dark theme';
+  button.setAttribute('aria-label',button.title);
+ });
+ updateTheme();
+ document.querySelectorAll('[data-theme-toggle]').forEach(button=>button.addEventListener('click',()=>{
+  root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';
+  try {localStorage.setItem('g8-report-theme',root.dataset.theme);} catch (_) {}
+  updateTheme();
+ }));
+ document.querySelectorAll('[data-language-link]').forEach(link=>link.addEventListener('click',()=>{
+  link.href=link.dataset.base+window.location.hash;
+ }));
+ document.querySelectorAll('.copy-code').forEach(button=>button.addEventListener('click',async()=>{
+  const code=button.parentElement.querySelector('pre').textContent;
+  try {await navigator.clipboard.writeText(code);button.textContent=language==='vi'?'Đã sao chép':'Copied';}
+  catch (_) {button.textContent=language==='vi'?'Chọn và sao chép code':'Select code to copy';}
+ }));
+ const dashboards=[...document.querySelectorAll('.dashboard-switch')];
+ dashboards.forEach(disclosure=>{
+  disclosure.addEventListener('toggle',()=>{
+   if(disclosure.open)dashboards.forEach(other=>{if(other!==disclosure)other.open=false;});
+  });
+  disclosure.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{disclosure.open=false;}));
+ });
+ document.addEventListener('click',event=>{
+  dashboards.forEach(disclosure=>{if(!disclosure.contains(event.target))disclosure.open=false;});
+ });
+ document.addEventListener('keydown',event=>{
+  if(event.key==='Escape')dashboards.forEach(disclosure=>{
+   if(disclosure.open){disclosure.open=false;disclosure.querySelector('summary').focus();}
+  });
+ });
+ const links=[...document.querySelectorAll('.sidebar .toc a')];
+ const headings=links.map(link=>document.getElementById(link.hash.slice(1))).filter(Boolean);
+ let ticking=false;
+ function update(){
+  ticking=false;let active=headings[0];
+  for(const h of headings){if(h.getBoundingClientRect().top<=120) active=h;else break;}
+  for(const link of links){const current=active&&link.hash==='#'+active.id;link.classList.toggle('active',!!current);
+   if(current) link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');}
+ }
+ window.addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(update);ticking=true;}},{passive:true});
+ update();
+})();
+</script>
+</body>
+</html>
