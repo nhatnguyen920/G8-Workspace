@@ -237,6 +237,24 @@ table{font-size:14px}td,th{overflow-wrap:break-word;word-break:normal}.empty-tab
 @media(max-width:900px){.sidebar{display:none}main{margin-left:0;padding:24px 20px 50px}.mobile-bar{display:flex;gap:12px;align-items:center;justify-content:space-between;padding-bottom:22px}.mobile-toc{display:block!important}.hero h1{font-size:30px}.univ-name{font-size:16px}.univ-banner img{width:64px;height:64px}.univ-banner{gap:16px}.faculty-name,.univ-banner p{font-size:14px}}
 @media(max-width:480px){.hero h1{font-size:28px}.univ-banner img{width:52px;height:52px}.univ-name{font-size:14px}.univ-banner p{font-size:13px}}
 @media print{.sidebar,.mobile-bar{display:none!important}main{margin:0;padding:0}}
+
+/* Report sections 9-13 */
+.report-added .table-caption{font-size:13px!important;font-weight:700;color:var(--muted);margin:26px 0 -6px!important;text-align:left!important}
+.report-added .table-scroll{max-height:none}
+.report-added td.num,.report-added th.num{text-align:right!important;font-variant-numeric:tabular-nums;white-space:nowrap}
+.report-added tr.total td{font-weight:700;background:var(--soft)}
+.report-added td[rowspan]{vertical-align:middle;font-weight:600}
+.report-figure{text-align:center}.report-figure img{margin:0 auto;max-width:980px}
+.report-figure.fig-narrow img{max-width:760px}.report-figure.fig-small img{max-width:420px}
+.report-figure figcaption,.pipeline-figure figcaption{text-align:center!important;font-weight:600}
+.pipeline{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center;padding:14px 4px;color:#14263b;font-size:13px;line-height:1.45}
+.pipe-shared,.pipe-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pipe-branches{display:flex;flex-direction:column;gap:12px;border-left:2px solid #003366;padding-left:14px}
+.pipe-box{border:1px solid #9fb3c8;background:#f4f8fc;border-radius:7px;padding:7px 11px;text-align:center}
+.pipe-out{background:#003366;color:#fff;border-color:#003366;font-weight:700}
+.pipe-tag{font-weight:800;color:#003366;min-width:64px}.pipe-arrow{color:#003366;font-weight:700}
+.references li{margin:10px 0;font-size:15px}
+@media(max-width:700px){.pipe-branches{border-left:0;padding-left:0}}
 </style>
 <script>window.MathJax={"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "displayMath": [["$$", "$$"], ["\\[", "\\]"]]}, "options": {"skipHtmlTags": ["script", "noscript", "style", "textarea", "pre", "code"]}};</script>
 <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
@@ -287,7 +305,7 @@ table{font-size:14px}td,th{overflow-wrap:break-word;word-break:normal}.empty-tab
 </svg>
           GitHub Repo
         </a>
-</nav></details></div><div class="toc-title">Mục lục báo cáo</div><nav aria-label="Report contents" class="toc"><a class="" href="#sato-eda-0036b160-0">1. Bài này muốn tìm hiểu điều gì?</a><a class="" href="#sato-eda-5908a560-1">2. Đọc dữ liệu và xem 5 hồ sơ đầu</a><a class="sub" href="#sato-eda-ac59c5b7-2">Bảng mô tả thuộc tính</a><a class="sub" href="#sato-eda-75153e6c-3">2.1. Đọc tên cột và chuẩn bị dữ liệu để tính toán</a><a class="sub" href="#sato-eda-84a309ba-4">2.2. Có giá trị nào cần kiểm tra không?</a><a class="" href="#sato-eda-7aa0cb84-5">3. Chia dữ liệu để học và kiểm tra</a><a class="sub" href="#sato-eda-8e5e33fc-6">3.1. Có bao nhiêu khách thuộc mỗi nhóm?</a><a class="" href="#sato-eda-36256893-7">4. Thông tin nào còn thiếu trong tập học?</a><a class="sub" href="#sato-eda-36256893-8">4.1. Đếm ô thiếu theo từng cột</a><a class="sub" href="#sato-eda-8fc5c83b-9">4.2. Các ô thiếu có nằm cùng hồ sơ không?</a><a class="" href="#sato-eda-a07a355e-10">5. Khách hàng có mức sử dụng dịch vụ như thế nào?</a><a class="sub" href="#sato-eda-9df5d910-11">5.1.1. Thời gian đã sử dụng dịch vụ ( network_age )</a><a class="sub" href="#sato-eda-a4d13430-12">5.1.2. Doanh thu tổng ( Aggregate_Total_Rev )</a><a class="sub" href="#sato-eda-5d6be0d1-13">5.1.3. Doanh thu từ tin nhắn ( Aggregate_SMS_Rev )</a><a class="sub" href="#sato-eda-10b4b726-14">5.1.4. Doanh thu từ dịch vụ dữ liệu ( Aggregate_Data_Rev )</a><a class="sub" href="#sato-eda-7fbc2706-15">5.1.5. Dung lượng dữ liệu đã dùng ( Aggregate_Data_Vol )</a><a class="sub" href="#sato-eda-962c7356-16">5.1.6. Số cuộc gọi ( Aggregate_Calls )</a><a class="sub" href="#sato-eda-aa214eac-17">5.1.7. Doanh thu nội mạng ( Aggregate_ONNET_REV )</a><a class="sub" href="#sato-eda-62724f2f-18">5.1.8. Doanh thu ngoại mạng ( Aggregate_OFFNET_REV )</a><a class="sub" href="#sato-eda-e42dd843-19">5.1.9. Số lần khiếu nại ( Aggregate_complaint_count )</a><a class="sub" href="#sato-eda-1cd00a10-20">5.2. Phát hiện ngoại lệ bằng IQR — Outlier Detection</a><a class="" href="#sato-eda-0adfa1a9-21">6. Khách hàng thuộc những nhóm dịch vụ nào?</a><a class="sub" href="#sato-eda-7b1be7a5-22">6.1. Loại dịch vụ tháng 8 ( aug_user_type )</a><a class="sub" href="#sato-eda-840515af-23">6.2. Loại dịch vụ tháng 9 ( sep_user_type )</a><a class="sub" href="#sato-eda-e77df9f2-24">6.3. Mạng khác được liên lạc nhiều nhất tháng 8 ( aug_fav_a )</a><a class="sub" href="#sato-eda-4cc52434-25">6.4. Mạng khác được liên lạc nhiều nhất tháng 9 ( sep_fav_a )</a><a class="" href="#sato-eda-c09876ec-26">7. Nhãn khách hàng liên hệ với các thuộc tính ra sao?</a><a class="sub" href="#sato-eda-c09876ec-27">7.1. Target vs Categorical Features — Nhãn theo thuộc tính phân nhóm</a><a class="sub" href="#sato-eda-9e283c2e-28">7.1.1. Nhãn khách hàng theo loại dịch vụ tháng 8 ( aug_user_type )</a><a class="sub" href="#sato-eda-772d1615-29">7.1.2. Nhãn khách hàng theo loại dịch vụ tháng 9 ( sep_user_type )</a><a class="sub" href="#sato-eda-583977c6-30">7.1.3. Nhãn khách hàng theo mạng khác được liên lạc nhiều nhất tháng 8 ( aug_fav_a )</a><a class="sub" href="#sato-eda-2c7d12d0-31">7.1.4. Nhãn khách hàng theo mạng khác được liên lạc nhiều nhất tháng 9 ( sep_fav_a )</a><a class="sub" href="#sato-eda-d0fcc80a-32">7.2. Những đại lượng nào thường tăng hoặc giảm cùng nhau?</a><a class="" href="#sato-eda-357ef22c-33">8. Tổng kết EDA</a></nav><div class="sidebar-tools"><button aria-label="Switch to dark theme" class="theme-toggle" data-theme-toggle="" title="Switch to dark theme" type="button">
+</nav></details></div><div class="toc-title">Mục lục báo cáo</div><nav aria-label="Report contents" class="toc"><a class="" href="#sato-eda-0036b160-0">1. Bài này muốn tìm hiểu điều gì?</a><a class="" href="#sato-eda-5908a560-1">2. Đọc dữ liệu và xem 5 hồ sơ đầu</a><a class="sub" href="#sato-eda-ac59c5b7-2">Bảng mô tả thuộc tính</a><a class="sub" href="#sato-eda-75153e6c-3">2.1. Đọc tên cột và chuẩn bị dữ liệu để tính toán</a><a class="sub" href="#sato-eda-84a309ba-4">2.2. Có giá trị nào cần kiểm tra không?</a><a class="" href="#sato-eda-7aa0cb84-5">3. Chia dữ liệu để học và kiểm tra</a><a class="sub" href="#sato-eda-8e5e33fc-6">3.1. Có bao nhiêu khách thuộc mỗi nhóm?</a><a class="" href="#sato-eda-36256893-7">4. Thông tin nào còn thiếu trong tập học?</a><a class="sub" href="#sato-eda-36256893-8">4.1. Đếm ô thiếu theo từng cột</a><a class="sub" href="#sato-eda-8fc5c83b-9">4.2. Các ô thiếu có nằm cùng hồ sơ không?</a><a class="" href="#sato-eda-a07a355e-10">5. Khách hàng có mức sử dụng dịch vụ như thế nào?</a><a class="sub" href="#sato-eda-9df5d910-11">5.1.1. Thời gian đã sử dụng dịch vụ ( network_age )</a><a class="sub" href="#sato-eda-a4d13430-12">5.1.2. Doanh thu tổng ( Aggregate_Total_Rev )</a><a class="sub" href="#sato-eda-5d6be0d1-13">5.1.3. Doanh thu từ tin nhắn ( Aggregate_SMS_Rev )</a><a class="sub" href="#sato-eda-10b4b726-14">5.1.4. Doanh thu từ dịch vụ dữ liệu ( Aggregate_Data_Rev )</a><a class="sub" href="#sato-eda-7fbc2706-15">5.1.5. Dung lượng dữ liệu đã dùng ( Aggregate_Data_Vol )</a><a class="sub" href="#sato-eda-962c7356-16">5.1.6. Số cuộc gọi ( Aggregate_Calls )</a><a class="sub" href="#sato-eda-aa214eac-17">5.1.7. Doanh thu nội mạng ( Aggregate_ONNET_REV )</a><a class="sub" href="#sato-eda-62724f2f-18">5.1.8. Doanh thu ngoại mạng ( Aggregate_OFFNET_REV )</a><a class="sub" href="#sato-eda-e42dd843-19">5.1.9. Số lần khiếu nại ( Aggregate_complaint_count )</a><a class="sub" href="#sato-eda-1cd00a10-20">5.2. Phát hiện ngoại lệ bằng IQR — Outlier Detection</a><a class="" href="#sato-eda-0adfa1a9-21">6. Khách hàng thuộc những nhóm dịch vụ nào?</a><a class="sub" href="#sato-eda-7b1be7a5-22">6.1. Loại dịch vụ tháng 8 ( aug_user_type )</a><a class="sub" href="#sato-eda-840515af-23">6.2. Loại dịch vụ tháng 9 ( sep_user_type )</a><a class="sub" href="#sato-eda-e77df9f2-24">6.3. Mạng khác được liên lạc nhiều nhất tháng 8 ( aug_fav_a )</a><a class="sub" href="#sato-eda-4cc52434-25">6.4. Mạng khác được liên lạc nhiều nhất tháng 9 ( sep_fav_a )</a><a class="" href="#sato-eda-c09876ec-26">7. Nhãn khách hàng liên hệ với các thuộc tính ra sao?</a><a class="sub" href="#sato-eda-c09876ec-27">7.1. Target vs Categorical Features — Nhãn theo thuộc tính phân nhóm</a><a class="sub" href="#sato-eda-9e283c2e-28">7.1.1. Nhãn khách hàng theo loại dịch vụ tháng 8 ( aug_user_type )</a><a class="sub" href="#sato-eda-772d1615-29">7.1.2. Nhãn khách hàng theo loại dịch vụ tháng 9 ( sep_user_type )</a><a class="sub" href="#sato-eda-583977c6-30">7.1.3. Nhãn khách hàng theo mạng khác được liên lạc nhiều nhất tháng 8 ( aug_fav_a )</a><a class="sub" href="#sato-eda-2c7d12d0-31">7.1.4. Nhãn khách hàng theo mạng khác được liên lạc nhiều nhất tháng 9 ( sep_fav_a )</a><a class="sub" href="#sato-eda-d0fcc80a-32">7.2. Những đại lượng nào thường tăng hoặc giảm cùng nhau?</a><a class="" href="#sato-eda-357ef22c-33">8. Tổng kết EDA</a><a class="sub" href="#sato-eda-xu-ly">8.1. Từ phát hiện EDA đến cách xử lý và kiểm chứng</a><a class="" href="#sato-cb-du-lieu">9. Chuẩn bị dữ liệu</a><a class="sub" href="#sato-cb-tach">9.1. Tách đầu vào, nhãn và xử lý thời gian sử dụng âm</a><a class="sub" href="#sato-cb-thieu">9.2. Xử lý ô thiếu</a><a class="sub" href="#sato-cb-log1p">9.3. Xử lý giá trị lớn bằng log1p</a><a class="sub" href="#sato-cb-pipeline">9.4. Mã hóa, chuẩn hóa và ghép thành pipeline</a><a class="" href="#sato-mo-hinh">10. Phân tích và mô hình hóa</a><a class="sub" href="#sato-mh-cach-do">10.1. Ba nội dung đánh giá và cách đo</a><a class="sub" href="#sato-mh-so-sanh">10.2. Mô hình phức tạp có phân loại tốt hơn Logistic Regression không?</a><a class="sub" href="#sato-mh-tien-xu-ly">10.3. Từng bước tiền xử lý ảnh hưởng đến kết quả như thế nào?</a><a class="sub" href="#sato-mh-thuoc-tinh">10.4. Nhóm thuộc tính nào mang thông tin cho việc phân loại?</a><a class="sub" href="#sato-mh-tinh-chinh">10.5. Tinh chỉnh siêu tham số và chọn mô hình</a><a class="" href="#sato-test">11. Đánh giá trên tập test</a><a class="sub" href="#sato-test-ket-qua">11.1. Kết quả của mô hình cuối</a><a class="sub" href="#sato-test-loi">11.2. Phân tích lỗi: khách nào bị đoán sai?</a><a class="" href="#sato-tong-ket">12. Tổng kết và hướng mở rộng</a><a class="sub" href="#sato-tk-ket-luan">12.1. Kết luận cho ba nội dung đánh giá</a><a class="sub" href="#sato-tk-han-che">12.2. Hạn chế</a><a class="sub" href="#sato-tk-mo-rong">12.3. Hướng mở rộng</a><a class="" href="#sato-moi-truong">13. Môi trường và khả năng tái lập</a><a class="" href="#sato-tai-lieu">Tài liệu tham khảo</a></nav><div class="sidebar-tools"><button aria-label="Switch to dark theme" class="theme-toggle" data-theme-toggle="" title="Switch to dark theme" type="button">
 <svg aria-hidden="true" viewbox="0 0 24 24">
 <circle cx="12" cy="12" r="5"></circle><line x1="12" x2="12" y1="1" y2="3"></line><line x1="12" x2="12" y1="21" y2="23"></line><line x1="4.22" x2="5.64" y1="4.22" y2="5.64"></line><line x1="18.36" x2="19.78" y1="18.36" y2="19.78"></line><line x1="1" x2="3" y1="12" y2="12"></line><line x1="21" x2="23" y1="12" y2="12"></line><line x1="4.22" x2="5.64" y1="19.78" y2="18.36"></line><line x1="18.36" x2="19.78" y1="5.64" y2="4.22"></line>
 </svg>
@@ -334,15 +352,15 @@ table{font-size:14px}td,th{overflow-wrap:break-word;word-break:normal}.empty-tab
         </a>
 </nav></details><a href="tabular.html">Tabular Data</a><button class="theme-button" data-theme-toggle="" type="button">Theme</button></nav>
 <header class="univ-banner univ-header"><img alt="HCMUT" src="image/hcmut.png"/><div><div class="univ-name">Đại học Quốc gia TP.HCM — Trường Đại học Bách Khoa</div><p class="faculty-name">Khoa Khoa học và Kỹ thuật Máy tính · Học kỳ 261 (2026–2027)</p><p>Nền tảng lập trình cho phân tích và trực quan dữ liệu · Dr. Lê Thành Sách</p></div></header>
-<header class="hero"><p><a href="tabular.html">Tabular Data</a> / Báo cáo EDA</p><div class="eyebrow">BÁO CÁO DỮ LIỆU BẢNG · NHÓM G8</div><h1>SATO 2015 — Phân tích khám phá dữ liệu</h1><p class="intro">Đọc dữ liệu, tìm hiểu các thuộc tính, kiểm tra ô thiếu và ngoại lệ, phân tích phân bố và so sánh hai nhóm khách hàng.</p>
-<div class="actions"><a class="primary" href="#sato-eda-7aa0cb84-5">Xem cách chia dữ liệu</a><a href="https://drive.google.com/file/d/1vDKunN-afh82bTskCJq5wao6R-PTnQJ0/view?usp=sharing" rel="noopener noreferrer" target="_blank">Mở notebook</a><a download="" href="assets/tabular_sato_eda/sato2015.csv">Tải dữ liệu CSV</a></div>
+<header class="hero"><p><a href="tabular.html">Tabular Data</a> / Báo cáo</p><div class="eyebrow">BÁO CÁO DỮ LIỆU BẢNG · NHÓM G8</div><h1>SATO 2015 — Phân loại trạng thái khách hàng viễn thông</h1><p class="intro">Đọc dữ liệu, tìm hiểu các thuộc tính, kiểm tra ô thiếu và ngoại lệ, phân tích phân bố và so sánh hai nhóm khách hàng; sau đó chuẩn bị dữ liệu, so sánh mô hình bằng cross-validation và đánh giá mô hình cuối trên tập test.</p>
+<div class="actions"><a class="primary" href="#sato-eda-7aa0cb84-5">Xem cách chia dữ liệu</a><a href="#sato-test">Xem kết quả test</a><a href="assets/tabular_sato/report/G8_Tabular_Report.pdf" rel="noopener noreferrer" target="_blank">Đọc bản PDF</a><a href="https://drive.google.com/file/d/1vDKunN-afh82bTskCJq5wao6R-PTnQJ0/view?usp=sharing" rel="noopener noreferrer" target="_blank">Mở notebook</a><a download="" href="assets/tabular_sato_eda/sato2015.csv">Tải dữ liệu CSV</a></div>
 <div class="metrics"><div class="metric"><strong>2000</strong><span>Hồ sơ nguồn</span></div><div class="metric"><strong>14</strong><span>Cột gốc · 13 đầu vào</span></div><div class="metric"><strong>50%</strong><span>Khách đã rời trong tệp</span></div><div class="metric"><strong>22</strong><span>Biểu đồ EDA</span></div></div></header>
-<details class="mobile-toc"><summary>Mục lục báo cáo</summary><nav><a class="" href="#sato-eda-0036b160-0">1. Bài này muốn tìm hiểu điều gì?</a><a class="" href="#sato-eda-5908a560-1">2. Đọc dữ liệu và xem 5 hồ sơ đầu</a><a class="sub" href="#sato-eda-ac59c5b7-2">Bảng mô tả thuộc tính</a><a class="sub" href="#sato-eda-75153e6c-3">2.1. Đọc tên cột và chuẩn bị dữ liệu để tính toán</a><a class="sub" href="#sato-eda-84a309ba-4">2.2. Có giá trị nào cần kiểm tra không?</a><a class="" href="#sato-eda-7aa0cb84-5">3. Chia dữ liệu để học và kiểm tra</a><a class="sub" href="#sato-eda-8e5e33fc-6">3.1. Có bao nhiêu khách thuộc mỗi nhóm?</a><a class="" href="#sato-eda-36256893-7">4. Thông tin nào còn thiếu trong tập học?</a><a class="sub" href="#sato-eda-36256893-8">4.1. Đếm ô thiếu theo từng cột</a><a class="sub" href="#sato-eda-8fc5c83b-9">4.2. Các ô thiếu có nằm cùng hồ sơ không?</a><a class="" href="#sato-eda-a07a355e-10">5. Khách hàng có mức sử dụng dịch vụ như thế nào?</a><a class="sub" href="#sato-eda-9df5d910-11">5.1.1. Thời gian đã sử dụng dịch vụ ( network_age )</a><a class="sub" href="#sato-eda-a4d13430-12">5.1.2. Doanh thu tổng ( Aggregate_Total_Rev )</a><a class="sub" href="#sato-eda-5d6be0d1-13">5.1.3. Doanh thu từ tin nhắn ( Aggregate_SMS_Rev )</a><a class="sub" href="#sato-eda-10b4b726-14">5.1.4. Doanh thu từ dịch vụ dữ liệu ( Aggregate_Data_Rev )</a><a class="sub" href="#sato-eda-7fbc2706-15">5.1.5. Dung lượng dữ liệu đã dùng ( Aggregate_Data_Vol )</a><a class="sub" href="#sato-eda-962c7356-16">5.1.6. Số cuộc gọi ( Aggregate_Calls )</a><a class="sub" href="#sato-eda-aa214eac-17">5.1.7. Doanh thu nội mạng ( Aggregate_ONNET_REV )</a><a class="sub" href="#sato-eda-62724f2f-18">5.1.8. Doanh thu ngoại mạng ( Aggregate_OFFNET_REV )</a><a class="sub" href="#sato-eda-e42dd843-19">5.1.9. Số lần khiếu nại ( Aggregate_complaint_count )</a><a class="sub" href="#sato-eda-1cd00a10-20">5.2. Phát hiện ngoại lệ bằng IQR — Outlier Detection</a><a class="" href="#sato-eda-0adfa1a9-21">6. Khách hàng thuộc những nhóm dịch vụ nào?</a><a class="sub" href="#sato-eda-7b1be7a5-22">6.1. Loại dịch vụ tháng 8 ( aug_user_type )</a><a class="sub" href="#sato-eda-840515af-23">6.2. Loại dịch vụ tháng 9 ( sep_user_type )</a><a class="sub" href="#sato-eda-e77df9f2-24">6.3. Mạng khác được liên lạc nhiều nhất tháng 8 ( aug_fav_a )</a><a class="sub" href="#sato-eda-4cc52434-25">6.4. Mạng khác được liên lạc nhiều nhất tháng 9 ( sep_fav_a )</a><a class="" href="#sato-eda-c09876ec-26">7. Nhãn khách hàng liên hệ với các thuộc tính ra sao?</a><a class="sub" href="#sato-eda-c09876ec-27">7.1. Target vs Categorical Features — Nhãn theo thuộc tính phân nhóm</a><a class="sub" href="#sato-eda-9e283c2e-28">7.1.1. Nhãn khách hàng theo loại dịch vụ tháng 8 ( aug_user_type )</a><a class="sub" href="#sato-eda-772d1615-29">7.1.2. Nhãn khách hàng theo loại dịch vụ tháng 9 ( sep_user_type )</a><a class="sub" href="#sato-eda-583977c6-30">7.1.3. Nhãn khách hàng theo mạng khác được liên lạc nhiều nhất tháng 8 ( aug_fav_a )</a><a class="sub" href="#sato-eda-2c7d12d0-31">7.1.4. Nhãn khách hàng theo mạng khác được liên lạc nhiều nhất tháng 9 ( sep_fav_a )</a><a class="sub" href="#sato-eda-d0fcc80a-32">7.2. Những đại lượng nào thường tăng hoặc giảm cùng nhau?</a><a class="" href="#sato-eda-357ef22c-33">8. Tổng kết EDA</a></nav></details>
+<details class="mobile-toc"><summary>Mục lục báo cáo</summary><nav><a class="" href="#sato-eda-0036b160-0">1. Bài này muốn tìm hiểu điều gì?</a><a class="" href="#sato-eda-5908a560-1">2. Đọc dữ liệu và xem 5 hồ sơ đầu</a><a class="sub" href="#sato-eda-ac59c5b7-2">Bảng mô tả thuộc tính</a><a class="sub" href="#sato-eda-75153e6c-3">2.1. Đọc tên cột và chuẩn bị dữ liệu để tính toán</a><a class="sub" href="#sato-eda-84a309ba-4">2.2. Có giá trị nào cần kiểm tra không?</a><a class="" href="#sato-eda-7aa0cb84-5">3. Chia dữ liệu để học và kiểm tra</a><a class="sub" href="#sato-eda-8e5e33fc-6">3.1. Có bao nhiêu khách thuộc mỗi nhóm?</a><a class="" href="#sato-eda-36256893-7">4. Thông tin nào còn thiếu trong tập học?</a><a class="sub" href="#sato-eda-36256893-8">4.1. Đếm ô thiếu theo từng cột</a><a class="sub" href="#sato-eda-8fc5c83b-9">4.2. Các ô thiếu có nằm cùng hồ sơ không?</a><a class="" href="#sato-eda-a07a355e-10">5. Khách hàng có mức sử dụng dịch vụ như thế nào?</a><a class="sub" href="#sato-eda-9df5d910-11">5.1.1. Thời gian đã sử dụng dịch vụ ( network_age )</a><a class="sub" href="#sato-eda-a4d13430-12">5.1.2. Doanh thu tổng ( Aggregate_Total_Rev )</a><a class="sub" href="#sato-eda-5d6be0d1-13">5.1.3. Doanh thu từ tin nhắn ( Aggregate_SMS_Rev )</a><a class="sub" href="#sato-eda-10b4b726-14">5.1.4. Doanh thu từ dịch vụ dữ liệu ( Aggregate_Data_Rev )</a><a class="sub" href="#sato-eda-7fbc2706-15">5.1.5. Dung lượng dữ liệu đã dùng ( Aggregate_Data_Vol )</a><a class="sub" href="#sato-eda-962c7356-16">5.1.6. Số cuộc gọi ( Aggregate_Calls )</a><a class="sub" href="#sato-eda-aa214eac-17">5.1.7. Doanh thu nội mạng ( Aggregate_ONNET_REV )</a><a class="sub" href="#sato-eda-62724f2f-18">5.1.8. Doanh thu ngoại mạng ( Aggregate_OFFNET_REV )</a><a class="sub" href="#sato-eda-e42dd843-19">5.1.9. Số lần khiếu nại ( Aggregate_complaint_count )</a><a class="sub" href="#sato-eda-1cd00a10-20">5.2. Phát hiện ngoại lệ bằng IQR — Outlier Detection</a><a class="" href="#sato-eda-0adfa1a9-21">6. Khách hàng thuộc những nhóm dịch vụ nào?</a><a class="sub" href="#sato-eda-7b1be7a5-22">6.1. Loại dịch vụ tháng 8 ( aug_user_type )</a><a class="sub" href="#sato-eda-840515af-23">6.2. Loại dịch vụ tháng 9 ( sep_user_type )</a><a class="sub" href="#sato-eda-e77df9f2-24">6.3. Mạng khác được liên lạc nhiều nhất tháng 8 ( aug_fav_a )</a><a class="sub" href="#sato-eda-4cc52434-25">6.4. Mạng khác được liên lạc nhiều nhất tháng 9 ( sep_fav_a )</a><a class="" href="#sato-eda-c09876ec-26">7. Nhãn khách hàng liên hệ với các thuộc tính ra sao?</a><a class="sub" href="#sato-eda-c09876ec-27">7.1. Target vs Categorical Features — Nhãn theo thuộc tính phân nhóm</a><a class="sub" href="#sato-eda-9e283c2e-28">7.1.1. Nhãn khách hàng theo loại dịch vụ tháng 8 ( aug_user_type )</a><a class="sub" href="#sato-eda-772d1615-29">7.1.2. Nhãn khách hàng theo loại dịch vụ tháng 9 ( sep_user_type )</a><a class="sub" href="#sato-eda-583977c6-30">7.1.3. Nhãn khách hàng theo mạng khác được liên lạc nhiều nhất tháng 8 ( aug_fav_a )</a><a class="sub" href="#sato-eda-2c7d12d0-31">7.1.4. Nhãn khách hàng theo mạng khác được liên lạc nhiều nhất tháng 9 ( sep_fav_a )</a><a class="sub" href="#sato-eda-d0fcc80a-32">7.2. Những đại lượng nào thường tăng hoặc giảm cùng nhau?</a><a class="" href="#sato-eda-357ef22c-33">8. Tổng kết EDA</a><a class="sub" href="#sato-eda-xu-ly">8.1. Từ phát hiện EDA đến cách xử lý và kiểm chứng</a><a class="" href="#sato-cb-du-lieu">9. Chuẩn bị dữ liệu</a><a class="sub" href="#sato-cb-tach">9.1. Tách đầu vào, nhãn và xử lý thời gian sử dụng âm</a><a class="sub" href="#sato-cb-thieu">9.2. Xử lý ô thiếu</a><a class="sub" href="#sato-cb-log1p">9.3. Xử lý giá trị lớn bằng log1p</a><a class="sub" href="#sato-cb-pipeline">9.4. Mã hóa, chuẩn hóa và ghép thành pipeline</a><a class="" href="#sato-mo-hinh">10. Phân tích và mô hình hóa</a><a class="sub" href="#sato-mh-cach-do">10.1. Ba nội dung đánh giá và cách đo</a><a class="sub" href="#sato-mh-so-sanh">10.2. Mô hình phức tạp có phân loại tốt hơn Logistic Regression không?</a><a class="sub" href="#sato-mh-tien-xu-ly">10.3. Từng bước tiền xử lý ảnh hưởng đến kết quả như thế nào?</a><a class="sub" href="#sato-mh-thuoc-tinh">10.4. Nhóm thuộc tính nào mang thông tin cho việc phân loại?</a><a class="sub" href="#sato-mh-tinh-chinh">10.5. Tinh chỉnh siêu tham số và chọn mô hình</a><a class="" href="#sato-test">11. Đánh giá trên tập test</a><a class="sub" href="#sato-test-ket-qua">11.1. Kết quả của mô hình cuối</a><a class="sub" href="#sato-test-loi">11.2. Phân tích lỗi: khách nào bị đoán sai?</a><a class="" href="#sato-tong-ket">12. Tổng kết và hướng mở rộng</a><a class="sub" href="#sato-tk-ket-luan">12.1. Kết luận cho ba nội dung đánh giá</a><a class="sub" href="#sato-tk-han-che">12.2. Hạn chế</a><a class="sub" href="#sato-tk-mo-rong">12.3. Hướng mở rộng</a><a class="" href="#sato-moi-truong">13. Môi trường và khả năng tái lập</a><a class="" href="#sato-tai-lieu">Tài liệu tham khảo</a></nav></details>
 <div id="report-content"><div class="notebook-markdown" data-cell-id="0036b160"><h2 id="sato-eda-0036b160-0">1. Bài này muốn tìm hiểu điều gì?</h2>
 <p>Nhà mạng có thông tin về thời gian sử dụng, cuộc gọi, doanh thu và loại dịch vụ của khách hàng. Notebook này tìm hiểu các thông tin đó và so sánh hai nhóm: <strong>khách đang hoạt động (<code>Active</code>)</strong> và <strong>khách đã rời dịch vụ (<code>Churned</code>)</strong>. Cột <code>Class</code> cho biết mỗi hồ sơ thuộc nhóm nào để ta so sánh dữ liệu giữa hai nhóm.</p>
 <p>Dữ liệu có <strong>2000 hồ sơ và 14 cột</strong>: 13 cột mô tả khách hàng và 1 cột kết quả. Theo <a href="https://www.kaggle.com/datasets/mahreen/sato2015" rel="noopener noreferrer" target="_blank">mô tả của tác giả trên Kaggle</a>, dữ liệu được thu thập từ một nhà mạng Nam Á, gồm thông tin doanh thu tháng 8–9/2015. Nguồn cho phép sử dụng theo giấy phép CC0.</p>
 <p>Tác giả đã chuẩn bị sẵn 1000 hồ sơ mỗi nhóm. Vì vậy, tỷ lệ 50/50 chỉ mô tả <strong>bộ dữ liệu này</strong>, không có nghĩa một nửa khách hàng của nhà mạng đã rời đi.</p>
-<p>Notebook tập trung vào ba câu hỏi: <strong>Dữ liệu gồm những thông tin gì? Có ô thiếu hoặc giá trị cần kiểm tra không? Hai nhóm khách khác nhau ở đâu?</strong> Ta lần lượt đọc dữ liệu, tìm hiểu các cột, xem bảng thống kê và biểu đồ, rồi tổng kết các phát hiện. Notebook dừng ở EDA, chưa huấn luyện hoặc đánh giá mô hình.</p></div><div class="notebook-markdown" data-cell-id="5908a560"><h2 id="sato-eda-5908a560-1">2. Đọc dữ liệu và xem 5 hồ sơ đầu</h2>
+<p>Notebook tập trung vào ba câu hỏi: <strong>Dữ liệu gồm những thông tin gì? Có ô thiếu hoặc giá trị cần kiểm tra không? Hai nhóm khách khác nhau ở đâu?</strong> Ta lần lượt đọc dữ liệu, tìm hiểu các cột, xem bảng thống kê và biểu đồ, rồi tổng kết các phát hiện. Từ <a href="#sato-cb-du-lieu">mục 9</a>, báo cáo chuẩn bị dữ liệu, so sánh mô hình và đánh giá mô hình cuối trên tập test.</p></div><div class="notebook-markdown" data-cell-id="5908a560"><h2 id="sato-eda-5908a560-1">2. Đọc dữ liệu và xem 5 hồ sơ đầu</h2>
 <p>Bảng dưới hiển thị đủ 14 cột; có thể cuộn ngang để xem hết. Mỗi hàng là một hồ sơ theo mô tả nguồn. Đây mới là bước đọc tệp: các ô trống và giá trị gốc vẫn được giữ lại. Khi chạy trên Colab, code sẽ tải từ Kaggle nếu chưa có tệp trong máy.</p></div><details class="code-block" data-cell-id="46aee52d"><summary>Xem code Python<small>Python · [1]</small></summary><div class="code-body"><button class="copy-code" type="button">Sao chép</button><pre class="highlight"><code><span class="c1"># Display numbers with a decimal comma and no thousands separator.</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">decimal</span><span class="w"> </span><span class="kn">import</span> <span class="n">Decimal</span>
@@ -3176,8 +3194,279 @@ table{font-size:14px}td,th{overflow-wrap:break-word;word-break:normal}.empty-tab
 <li><strong>Khác biệt giữa hai nhóm:</strong> tỷ lệ đã rời dịch vụ thay đổi theo nhóm dịch vụ và mạng thường liên lạc. Các tỷ lệ này mô tả mẫu đã cân bằng; chúng chưa chứng minh nguyên nhân khách rời dịch vụ.</li>
 <li><strong>Liên hệ giữa các cột số:</strong> doanh thu tổng và số cuộc gọi có tương quan Pearson khoảng 0,53 trong tập học. Tương quan không đồng nghĩa quan hệ nhân quả.</li>
 </ul>
-<p>Dữ liệu và biểu đồ ở đây phục vụ việc hiểu bộ dữ liệu. Nguồn chưa xác nhận mã khách hàng, thời điểm ghi nhận nhãn và đầy đủ đơn vị đo, nên cần giữ các giới hạn này khi diễn giải kết quả.</p></div></div>
-<footer class="report-footer"><strong>Dữ liệu và notebook EDA</strong><div class="footer-downloads"><a href="https://drive.google.com/file/d/1vDKunN-afh82bTskCJq5wao6R-PTnQJ0/view?usp=sharing" rel="noopener noreferrer" target="_blank">Notebook EDA</a><a download="" href="assets/tabular_sato_eda/sato2015.csv">CSV</a><a download="" href="assets/tabular_sato_eda/schema.csv">Ý nghĩa các cột</a><a download="" href="assets/tabular_sato_eda/split_counts.csv">Số hồ sơ từng tập</a><a download="" href="assets/tabular_sato_eda/missing_summary.csv">Thống kê ô thiếu</a><a download="" href="assets/tabular_sato_eda/numeric_summary.csv">Thống kê cột số</a><a download="" href="assets/tabular_sato_eda/outlier_summary.csv">Bảng IQR</a></div><p>Code, bảng và ảnh gốc lấy từ notebook EDA đã chạy. Báo cáo này kết thúc ở tổng kết EDA.</p></footer>
+<p>Dữ liệu và biểu đồ ở đây phục vụ việc hiểu bộ dữ liệu. Nguồn chưa xác nhận mã khách hàng, thời điểm ghi nhận nhãn và đầy đủ đơn vị đo, nên cần giữ các giới hạn này khi diễn giải kết quả.</p></div><div class="notebook-markdown report-added"><h3 id="sato-eda-xu-ly">8.1. Từ phát hiện EDA đến cách xử lý và kiểm chứng</h3>
+<p>Qua các bước khảo sát, dữ liệu cho thấy hai nhóm vấn đề cần xử lý song song. Về chất lượng, ô thiếu tập trung ở loại dịch vụ và có những giá trị thời gian sử dụng âm. Về cấu trúc, mức sử dụng giữa các hồ sơ chênh lệch mạnh, đồng thời trạng thái khách hàng phân hóa theo loại dịch vụ và mạng thường liên lạc. Bảng dưới đây nối từng phát hiện với cách xử lý đã áp dụng ở phần chuẩn bị dữ liệu và thí nghiệm dùng để kiểm chứng.</p>
+<p class="table-caption">Bảng 14: Từ phát hiện EDA đến cách xử lý và kiểm chứng</p>
+<div class="table-scroll"><table><thead><tr><th>Phát hiện</th><th>Cách xử lý đã áp dụng</th><th>Kiểm chứng</th></tr></thead><tbody>
+<tr><td>Thiếu loại dịch vụ theo tháng</td><td>Điền nhóm <code>Missing</code> riêng, không gộp với <code>Other</code></td><td>So với điền giá trị phổ biến nhất (<a href="#sato-mh-tien-xu-ly">mục 10.3</a>)</td></tr>
+<tr><td>5 giá trị <code>network_age</code> âm</td><td>Chuyển thành ô thiếu rồi điền trung vị train</td><td>–</td></tr>
+<tr><td>Phân bố số lệch phải, nhiều điểm lớn</td><td><code>log1p</code>, không xóa hồ sơ</td><td>So với giữ nguyên và cắt IQR</td></tr>
+<tr><td>Thang đo các cột rất khác nhau</td><td><code>StandardScaler</code> cho 9 cột số</td><td>So có/không scale trên kNN, SVM</td></tr>
+<tr><td>Tỷ lệ nhãn khác nhau theo nhóm</td><td>Giữ 4 cột phân loại, mã hóa one-hot</td><td>Bỏ bớt từng nhóm cột, permutation importance</td></tr>
+<tr><td>Đầu vào có tương quan</td><td>Không loại cột dựa trên Pearson</td><td>Permutation importance</td></tr>
+<tr><td>Nhãn cân bằng 50/50</td><td>Không lấy mẫu lại; dùng Macro-F1</td><td>–</td></tr>
+</tbody></table></div>
+<p>Mọi bước có học tham số từ dữ liệu (trung vị, trung bình, độ lệch chuẩn, ngưỡng IQR, danh mục one-hot) đều được khớp trên train rồi áp dụng cho validation và test. Trong cross-validation, các bước này được học lại trong từng fold. Nhờ vậy, kết quả đánh giá không hưởng lợi từ thông tin của tập giữ lại.</p>
+</div>
+
+<div class="notebook-markdown report-added"><h2 id="sato-cb-du-lieu">9. Chuẩn bị dữ liệu</h2>
+<p>Phần này dùng lại phép chia 70/15/15 ở <a href="#sato-eda-7aa0cb84-5">mục 3</a>. Không hồ sơ nào bị xóa.</p>
+<h3 id="sato-cb-tach">9.1. Tách đầu vào, nhãn và xử lý thời gian sử dụng âm</h3>
+<p>Đầu vào X gồm 13 thuộc tính (9 số, 4 phân loại); nhãn được mã hóa Active = 0, Churned = 1. Vì <code>network_age</code> là thời gian đã sử dụng dịch vụ nên không thể âm. Năm giá trị âm được chuyển thành ô thiếu, rồi được điền ở bước sau như mọi ô thiếu khác.</p>
+<p class="table-caption">Bảng 15: Ba tập sau khi tách X, y</p>
+<div class="table-scroll"><table><thead><tr><th>Tập</th><th class="num">Số hồ sơ</th><th class="num">Tỷ lệ Churned</th><th class="num">Tuổi âm chuyển thành thiếu</th></tr></thead><tbody>
+<tr><td>Train</td><td class="num">1.400</td><td class="num">50%</td><td class="num">3</td></tr>
+<tr><td>Validation</td><td class="num">300</td><td class="num">50%</td><td class="num">0</td></tr>
+<tr><td>Test</td><td class="num">300</td><td class="num">50%</td><td class="num">2</td></tr>
+</tbody></table></div>
+<p>Năm hồ sơ có tuổi âm đều mang nhãn Churned. Nếu giữ nguyên giá trị âm, mô hình có thể học quy tắc “tuổi âm thì Churned” từ một lỗi dữ liệu. Chuyển thành ô thiếu loại bỏ dấu hiệu này mà vẫn giữ lại các thông tin còn lại của hồ sơ.</p>
+
+<h3 id="sato-cb-thieu">9.2. Xử lý ô thiếu</h3>
+<p>Cột phân loại được điền bằng nhóm riêng <code>Missing</code> để giữ lại thông tin “không có dữ liệu”. Cột số được điền bằng trung vị train, vì trung vị ít bị các giá trị rất lớn kéo lệch; trung vị <code>network_age</code> dùng để điền là 1.143.</p>
+<p class="table-caption">Bảng 16: Tỷ lệ Churned khi thiếu và khi có dữ liệu (train)</p>
+<div class="table-scroll"><table><thead><tr><th>Thuộc tính</th><th class="num">Ô thiếu</th><th class="num">% Churned khi thiếu</th><th class="num">% Churned khi có</th></tr></thead><tbody>
+<tr><td><code>aug_user_type</code></td><td class="num">159</td><td class="num">46,5</td><td class="num">50,4</td></tr>
+<tr><td><code>sep_user_type</code></td><td class="num">134</td><td class="num">44,8</td><td class="num">50,6</td></tr>
+<tr><td><code>aug_fav_a</code>, <code>sep_fav_a</code></td><td class="num">0</td><td class="num">–</td><td class="num">50,0</td></tr>
+</tbody></table></div>
+<p>Sau khi điền, train không còn ô thiếu: cột phân loại từ 293 xuống 0, cột số từ 3 xuống 0. Tỷ lệ Churned khi thiếu loại dịch vụ chỉ thấp hơn khi có dữ liệu khoảng 4–6 điểm phần trăm, nên ô thiếu chỉ mang tín hiệu yếu. Hai cột mạng liên lạc không thiếu trên train; ô thiếu duy nhất của mỗi cột nằm ở validation hoặc test và được xử lý như một nhóm chưa gặp (<a href="#sato-cb-pipeline">mục 9.4</a>).</p>
+
+<h3 id="sato-cb-log1p">9.3. Xử lý giá trị lớn bằng log1p</h3>
+<p>Các giá trị lớn có thể là khách dùng nhiều thật, nên không xóa. Phép biến đổi \(\mathrm{log1p}(x) = \log(1 + x)\) thu hẹp khoảng cách giữa giá trị lớn và nhỏ, và vẫn tính được khi \(x = 0\).</p>
+<p class="table-caption">Bảng 17: Tỷ lệ ngoại lệ IQR và độ lệch trước/sau log1p (train)</p>
+<div class="table-scroll"><table><thead><tr><th>Thuộc tính</th><th class="num">% ngoại lệ trước</th><th class="num">% ngoại lệ sau</th><th class="num">Độ lệch trước</th><th class="num">Độ lệch sau</th></tr></thead><tbody>
+<tr><td><code>network_age</code></td><td class="num">0,71</td><td class="num">0,07</td><td class="num">0,90</td><td class="num">−0,40</td></tr>
+<tr><td>Tổng doanh thu</td><td class="num">4,00</td><td class="num">1,71</td><td class="num">8,81</td><td class="num">−0,70</td></tr>
+<tr><td>Doanh thu SMS</td><td class="num">9,21</td><td class="num">0,00</td><td class="num">5,50</td><td class="num">−0,20</td></tr>
+<tr><td>Doanh thu dữ liệu</td><td class="num">9,50</td><td class="num">0,07</td><td class="num">26,97</td><td class="num">0,06</td></tr>
+<tr><td>Dung lượng dữ liệu</td><td class="num">14,43</td><td class="num">0,00</td><td class="num">7,53</td><td class="num">−0,67</td></tr>
+<tr><td>Số cuộc gọi</td><td class="num">5,79</td><td class="num">0,00</td><td class="num">4,63</td><td class="num">−0,31</td></tr>
+<tr><td><code>ONNET_REV</code></td><td class="num">9,50</td><td class="num">0,00</td><td class="num">9,45</td><td class="num">−0,81</td></tr>
+<tr><td><code>OFFNET_REV</code></td><td class="num">10,57</td><td class="num">2,79</td><td class="num">5,79</td><td class="num">−1,50</td></tr>
+<tr><td>Số khiếu nại</td><td class="num">9,71</td><td class="num">6,43</td><td class="num">8,15</td><td class="num">2,13</td></tr>
+</tbody></table></div>
+<figure class="chart report-figure"><a href="assets/tabular_sato/report/fig13-log1p-before-after.png" target="_blank" rel="noopener noreferrer"><img alt="Phân bố tổng doanh thu, số cuộc gọi và dung lượng dữ liệu trước (hàng trên) và sau log1p (hàng dưới)" loading="lazy" src="assets/tabular_sato/report/fig13-log1p-before-after.png"/></a><figcaption>Hình 13: Phân bố tổng doanh thu, số cuộc gọi và dung lượng dữ liệu trước (hàng trên) và sau log1p (hàng dưới)</figcaption></figure>
+<p>Sau log1p, độ lệch của tổng doanh thu giảm từ 8,81 xuống −0,70, số cuộc gọi từ 4,63 xuống −0,31. Tỷ lệ ngoại lệ theo IQR của dung lượng dữ liệu giảm từ 14,43% xuống 0%. Trên hình, các phân bố bị nén sát trục ở hàng trên trở thành dạng gần chuông ở hàng dưới. Số khiếu nại cải thiện ít nhất (còn 6,43% ngoại lệ) vì phần lớn giá trị dồn ở 1–2. Phân bố gọn hơn chưa chắc làm mô hình tốt hơn; điều này được kiểm tra ở <a href="#sato-mh-tien-xu-ly">mục 10.3</a>.</p>
+
+<h3 id="sato-cb-pipeline">9.4. Mã hóa, chuẩn hóa và ghép thành pipeline</h3>
+<p>Các bước được gói trong một <code>ColumnTransformer</code> của Scikit-learn <a href="#sato-tai-lieu">[2]</a>. Hàm <code>make_prep</code> cho phép đổi riêng từng bước (cách điền thiếu, cách xử lý giá trị lớn, có scale hay không) để so sánh ở <a href="#sato-mh-tien-xu-ly">mục 10.3</a>. Lớp tự viết <code>IQRClipper</code> là phương án cắt giá trị về đoạn \([Q_1 - 1{,}5\,\mathrm{IQR},\ Q_3 + 1{,}5\,\mathrm{IQR}]\), với ngưỡng học từ train.</p>
+<figure class="chart pipeline-figure">
+<div class="pipeline">
+<div class="pipe-shared"><span class="pipe-box">13 thuộc tính<br/>đầu vào</span></div>
+<div class="pipe-branches">
+<div class="pipe-row"><span class="pipe-tag">9 cột số</span><span class="pipe-box">Trung vị</span><span class="pipe-arrow">→</span><span class="pipe-box">log1p</span><span class="pipe-arrow">→</span><span class="pipe-box">StandardScaler</span></div>
+<div class="pipe-row"><span class="pipe-tag">4 cột phân loại</span><span class="pipe-box">Nhóm Missing</span><span class="pipe-arrow">→</span><span class="pipe-box">One-hot<br/>(bỏ qua nhóm lạ)</span></div>
+</div>
+<span class="pipe-arrow">→</span><span class="pipe-box pipe-out">30 cột<br/>→ mô hình</span>
+</div>
+<figcaption>Hình 14: Bộ tiền xử lý mặc định, mọi tham số học từ train</figcaption>
+</figure>
+<ul>
+<li><strong>Mã hóa one-hot</strong> cho 4 cột phân loại, vì các nhóm không có thứ tự. Số cột one-hot lần lượt là 4, 4, 7 và 6 cho <code>aug_user_type</code>, <code>sep_user_type</code>, <code>aug_fav_a</code>, <code>sep_fav_a</code>. Tùy chọn <code>handle_unknown="ignore"</code> giúp pipeline không lỗi khi validation/test có nhóm chưa gặp ở train, như ô thiếu ở hai cột mạng liên lạc.</li>
+<li><strong><code>StandardScaler</code></strong> đưa 9 cột số về trung bình 0, độ lệch chuẩn 1. Trước đó, dung lượng dữ liệu có trung bình khoảng 2,95 triệu trong khi số khiếu nại chỉ 1,93.</li>
+</ul>
+<p>Kết quả là 13 cột đầu vào trở thành 30 cột: 9 cột số và 21 cột one-hot. Kiểm tra trên train cho thấy cả 9 cột số sau xử lý có trung bình 0 và độ lệch chuẩn 1.</p>
+</div>
+
+<div class="notebook-markdown report-added"><h2 id="sato-mo-hinh">10. Phân tích và mô hình hóa</h2>
+<h3 id="sato-mh-cach-do">10.1. Ba nội dung đánh giá và cách đo</h3>
+<p>Phần mô hình hóa trả lời ba nội dung:</p>
+<ol>
+<li>Mô hình phức tạp (SVM, Random Forest, Gradient Boosting) có phân loại tốt hơn Logistic Regression không?</li>
+<li>Từng bước tiền xử lý (điền thiếu, xử lý giá trị lớn, chuẩn hóa) ảnh hưởng đến kết quả như thế nào?</li>
+<li>Nhóm thuộc tính nào mang thông tin, và cột phân loại có giúp thêm so với cột số không?</li>
+</ol>
+<p><strong>Cách đánh giá.</strong> Mọi thí nghiệm so sánh dùng 5-fold <code>StratifiedKFold</code> trên train (xáo trộn, seed 42). Trong mỗi fold, bộ tiền xử lý được học lại từ phần train của fold đó, nên phần đánh giá của fold không rò rỉ vào trung vị, ngưỡng hay scaler. Tất cả thí nghiệm dùng chung 5 fold nên kết quả so sánh trực tiếp được với nhau.</p>
+<ul>
+<li><strong>Macro-F1</strong> (chỉ số chính): trung bình F1 của hai lớp, không thiên về lớp nào.</li>
+<li><strong>Recall Churned</strong>: tỷ lệ khách rời dịch vụ được phát hiện.</li>
+<li><strong>ROC-AUC</strong>: khả năng xếp hạng khách Churned trên khách Active, không phụ thuộc ngưỡng 0,5.</li>
+</ul>
+<p>Độ lệch chuẩn Macro-F1 giữa các fold được báo cáo kèm theo. Khi chênh lệch giữa hai cấu hình nhỏ hơn độ lệch này, báo cáo không kết luận cấu hình nào tốt hơn.</p>
+
+<h3 id="sato-mh-so-sanh">10.2. Mô hình phức tạp có phân loại tốt hơn Logistic Regression không?</h3>
+<p>Năm mô hình dùng chung bộ tiền xử lý mặc định. <code>DummyClassifier</code> luôn đoán một lớp, dùng làm mốc thấp nhất.</p>
+<p class="table-caption">Bảng 18: Cấu hình các mô hình được so sánh</p>
+<div class="table-scroll"><table><thead><tr><th>Mô hình</th><th>Tham số</th><th>Ý nghĩa</th></tr></thead><tbody>
+<tr><td>Dummy</td><td><code>most_frequent</code></td><td>Mốc so sánh, luôn đoán lớp phổ biến</td></tr>
+<tr><td>Logistic Regression</td><td><code>max_iter = 2000</code></td><td>Mô hình tuyến tính, dễ giải thích</td></tr>
+<tr><td>kNN</td><td>k = 15</td><td>Bỏ phiếu theo 15 láng giềng gần nhất</td></tr>
+<tr><td>SVM (RBF)</td><td>mặc định</td><td>Biên quyết định phi tuyến bằng kernel RBF</td></tr>
+<tr><td>Random Forest</td><td>300 cây</td><td>Tổ hợp cây quyết định, mỗi cây học trên mẫu bootstrap</td></tr>
+<tr><td>Gradient Boosting</td><td><code>HistGradientBoosting</code></td><td>Cây được thêm tuần tự để sửa lỗi của các cây trước</td></tr>
+</tbody></table></div>
+<p class="table-caption">Bảng 19: So sánh mô hình bằng 5-fold CV trên train, sắp theo Macro-F1</p>
+<div class="table-scroll"><table><thead><tr><th>Mô hình</th><th class="num">Macro-F1</th><th class="num">Recall Churned</th><th class="num">ROC-AUC</th><th class="num">Độ lệch F1</th></tr></thead><tbody>
+<tr><td><strong>Logistic Regression</strong></td><td class="num"><strong>0,725</strong></td><td class="num">0,706</td><td class="num">0,790</td><td class="num">0,031</td></tr>
+<tr><td>SVM (RBF)</td><td class="num">0,713</td><td class="num">0,696</td><td class="num">0,786</td><td class="num">0,014</td></tr>
+<tr><td>Random Forest</td><td class="num">0,710</td><td class="num">0,691</td><td class="num"><strong>0,794</strong></td><td class="num">0,009</td></tr>
+<tr><td>Gradient Boosting</td><td class="num">0,706</td><td class="num">0,690</td><td class="num">0,778</td><td class="num">0,031</td></tr>
+<tr><td>kNN</td><td class="num">0,689</td><td class="num">0,657</td><td class="num">0,762</td><td class="num">0,011</td></tr>
+<tr><td>Dummy</td><td class="num">0,333</td><td class="num">0,000</td><td class="num">0,500</td><td class="num">0,000</td></tr>
+</tbody></table></div>
+<figure class="chart report-figure fig-narrow"><a href="assets/tabular_sato/report/fig15-model-comparison.png" target="_blank" rel="noopener noreferrer"><img alt="Macro-F1 của các mô hình (5-fold CV trên train); vạch đen là độ lệch chuẩn giữa các fold" loading="lazy" src="assets/tabular_sato/report/fig15-model-comparison.png"/></a><figcaption>Hình 15: Macro-F1 của các mô hình (5-fold CV trên train); vạch đen là độ lệch chuẩn giữa các fold</figcaption></figure>
+<p>Logistic Regression có Macro-F1 cao nhất (0,725), tiếp theo là SVM (0,713), Random Forest (0,710), Gradient Boosting (0,706) và kNN (0,689). Tất cả đều vượt xa Dummy (0,333), nên các thuộc tính thực sự mang thông tin về nhãn. Random Forest có ROC-AUC nhỉnh nhất (0,794 so với 0,790).</p>
+<div class="interpretation"><p><strong>Kết luận: mô hình phức tạp không tốt hơn Logistic Regression trên dữ liệu này.</strong> Chênh lệch giữa bốn mô hình đầu chỉ khoảng 0,019, nhỏ hơn độ lệch giữa các fold của Logistic Regression (0,031), nên cũng không thể nói Logistic Regression thắng rõ ràng. Một cách giải thích hợp lý là với 1.400 hồ sơ và các cột số đã qua log1p, ranh giới giữa hai lớp gần tuyến tính, nên mô hình phi tuyến không có thêm nhiều cấu trúc để khai thác.</p></div>
+
+<h3 id="sato-mh-tien-xu-ly">10.3. Từng bước tiền xử lý ảnh hưởng đến kết quả như thế nào?</h3>
+<p>Mỗi thí nghiệm chỉ đổi <strong>một bước</strong> và giữ nguyên các bước khác. Thí nghiệm về scaling dùng kNN và SVM vì hai mô hình này dựa vào khoảng cách, và tắt log1p để thấy riêng tác dụng của scaling.</p>
+<p class="table-caption">Bảng 20: Ảnh hưởng của từng bước tiền xử lý (5-fold CV trên train)</p>
+<div class="table-scroll"><table><thead><tr><th>Bước</th><th>Mô hình</th><th>Cách xử lý</th><th class="num">Macro-F1</th><th class="num">Recall Ch.</th><th class="num">ROC-AUC</th></tr></thead><tbody>
+<tr><td rowspan="2">Missing</td><td>Logistic Regression</td><td>Nhóm Missing riêng</td><td class="num">0,725</td><td class="num">0,706</td><td class="num">0,790</td></tr>
+<tr><td>Logistic Regression</td><td>Giá trị phổ biến nhất</td><td class="num">0,724</td><td class="num">0,709</td><td class="num">0,790</td></tr>
+<tr><td rowspan="6">Outlier</td><td>Logistic Regression</td><td>Giữ nguyên</td><td class="num">0,725</td><td class="num">0,760</td><td class="num">0,781</td></tr>
+<tr><td>Logistic Regression</td><td>Cắt IQR</td><td class="num">0,716</td><td class="num">0,739</td><td class="num">0,779</td></tr>
+<tr><td>Logistic Regression</td><td>log1p</td><td class="num">0,725</td><td class="num">0,706</td><td class="num">0,790</td></tr>
+<tr><td>kNN</td><td>Giữ nguyên</td><td class="num">0,684</td><td class="num">0,691</td><td class="num">0,744</td></tr>
+<tr><td>kNN</td><td>Cắt IQR</td><td class="num">0,694</td><td class="num">0,711</td><td class="num">0,764</td></tr>
+<tr><td>kNN</td><td>log1p</td><td class="num">0,689</td><td class="num">0,657</td><td class="num">0,762</td></tr>
+<tr><td rowspan="4">Scaling</td><td>kNN</td><td>Không scale</td><td class="num">0,614</td><td class="num">0,590</td><td class="num">0,647</td></tr>
+<tr><td>kNN</td><td>Có scale</td><td class="num">0,684</td><td class="num">0,691</td><td class="num">0,744</td></tr>
+<tr><td>SVM (RBF)</td><td>Không scale</td><td class="num">0,542</td><td class="num">0,853</td><td class="num">0,638</td></tr>
+<tr><td>SVM (RBF)</td><td>Có scale</td><td class="num">0,706</td><td class="num">0,706</td><td class="num">0,780</td></tr>
+</tbody></table></div>
+<figure class="chart report-figure"><a href="assets/tabular_sato/report/fig16-preprocessing.png" target="_blank" rel="noopener noreferrer"><img alt="Macro-F1 theo từng lựa chọn tiền xử lý" loading="lazy" src="assets/tabular_sato/report/fig16-preprocessing.png"/></a><figcaption>Hình 16: Macro-F1 theo từng lựa chọn tiền xử lý</figcaption></figure>
+<ul>
+<li><strong>Điền thiếu:</strong> nhóm Missing riêng đạt 0,725, điền giá trị phổ biến nhất đạt 0,724, gần như không khác. Điều này khớp với nhận xét ở bước chuẩn bị: ô thiếu chỉ mang tín hiệu yếu.</li>
+<li><strong>Xử lý giá trị lớn:</strong> với Logistic Regression, giữ nguyên và log1p đều đạt 0,725, cắt IQR đạt 0,716. Log1p tăng ROC-AUC từ 0,781 lên 0,790 nhưng recall Churned giảm từ 0,760 xuống 0,706, tức là đổi một phần khả năng phát hiện lấy khả năng xếp hạng. Với kNN, ba cách nằm trong khoảng 0,684–0,694.</li>
+<li><strong>Chuẩn hóa:</strong> tác động rõ nhất. kNN tăng từ 0,614 lên 0,684, SVM tăng từ 0,542 lên 0,706. Khi không scale, cột có giá trị hàng triệu như dung lượng dữ liệu lấn át các cột khác trong phép tính khoảng cách. SVM không scale có recall Churned 0,853 nhưng ROC-AUC chỉ 0,638, cho thấy mô hình nghiêng hẳn về đoán Churned chứ không phân biệt tốt.</li>
+</ul>
+<div class="interpretation"><p><strong>Kết luận: chuẩn hóa là bước quan trọng với mô hình dựa vào khoảng cách.</strong> Cách điền thiếu và cách xử lý giá trị lớn chỉ tạo chênh lệch nhỏ, nằm trong mức dao động giữa các fold.</p></div>
+
+<h3 id="sato-mh-thuoc-tinh">10.4. Nhóm thuộc tính nào mang thông tin cho việc phân loại?</h3>
+<p><strong>Thử bỏ bớt từng nhóm cột.</strong> Logistic Regression và Random Forest được huấn luyện lại trên các tập con thuộc tính khác nhau. Nhóm “7 cột sử dụng” gồm tổng doanh thu, số cuộc gọi, dung lượng dữ liệu và bốn cột doanh thu theo dịch vụ.</p>
+<p class="table-caption">Bảng 21: Macro-F1 khi chỉ dùng một phần thuộc tính (5-fold CV trên train)</p>
+<div class="table-scroll"><table><thead><tr><th>Tập thuộc tính</th><th>Mô hình</th><th class="num">Macro-F1</th><th class="num">Recall Ch.</th><th class="num">ROC-AUC</th></tr></thead><tbody>
+<tr><td rowspan="2">Đủ 13 cột</td><td>Logistic Regression</td><td class="num">0,725</td><td class="num">0,706</td><td class="num">0,790</td></tr>
+<tr><td>Random Forest</td><td class="num">0,710</td><td class="num">0,691</td><td class="num">0,794</td></tr>
+<tr><td rowspan="2">Chỉ 9 cột số</td><td>Logistic Regression</td><td class="num">0,718</td><td class="num">0,704</td><td class="num">0,790</td></tr>
+<tr><td>Random Forest</td><td class="num">0,714</td><td class="num">0,694</td><td class="num">0,784</td></tr>
+<tr><td rowspan="2">Chỉ 4 cột phân loại</td><td>Logistic Regression</td><td class="num">0,666</td><td class="num">0,593</td><td class="num">0,710</td></tr>
+<tr><td>Random Forest</td><td class="num">0,639</td><td class="num">0,570</td><td class="num">0,665</td></tr>
+<tr><td rowspan="2">Chỉ 7 cột sử dụng</td><td>Logistic Regression</td><td class="num">0,710</td><td class="num">0,694</td><td class="num">0,787</td></tr>
+<tr><td>Random Forest</td><td class="num">0,704</td><td class="num">0,697</td><td class="num">0,773</td></tr>
+<tr><td rowspan="2">Bỏ <code>sep_fav_a</code></td><td>Logistic Regression</td><td class="num">0,717</td><td class="num">0,700</td><td class="num">0,786</td></tr>
+<tr><td>Random Forest</td><td class="num">0,715</td><td class="num">0,694</td><td class="num">0,786</td></tr>
+</tbody></table></div>
+<p>Với Logistic Regression, chỉ 9 cột số đạt 0,718, chỉ 4 cột phân loại đạt 0,666, đủ 13 cột đạt 0,725. Với Random Forest, chỉ dùng cột số (0,714) còn nhỉnh hơn dùng đủ cột (0,710). Riêng 7 cột về doanh thu, cuộc gọi và dữ liệu đã đạt 0,710 với Logistic Regression.</p>
+<p><strong>Permutation importance.</strong> Để biết mô hình dựa vào cột nào, mỗi cột trên validation được xáo trộn ngẫu nhiên 30 lần rồi đo Macro-F1 giảm bao nhiêu <a href="#sato-tai-lieu">[3]</a>. Cột càng làm điểm giảm nhiều thì mô hình càng dựa vào cột đó. Phép đo này dùng Random Forest huấn luyện trên train; nó mô tả cách Random Forest sử dụng thuộc tính, không phải trọng số của mô hình Logistic Regression được chọn sau cùng.</p>
+<figure class="chart report-figure fig-narrow"><a href="assets/tabular_sato/report/fig17-permutation-importance.png" target="_blank" rel="noopener noreferrer"><img alt="Permutation importance của Random Forest trên validation; vạch đen là độ lệch chuẩn qua 30 lần xáo trộn" loading="lazy" src="assets/tabular_sato/report/fig17-permutation-importance.png"/></a><figcaption>Hình 17: Permutation importance của Random Forest trên validation; vạch đen là độ lệch chuẩn qua 30 lần xáo trộn</figcaption></figure>
+<p class="table-caption">Bảng 22: Mức giảm Macro-F1 khi xáo trộn từng cột (validation)</p>
+<div class="table-scroll"><table><thead><tr><th>Thuộc tính</th><th class="num">Macro-F1 giảm</th><th class="num">Độ lệch</th></tr></thead><tbody>
+<tr><td><code>Aggregate_Total_Rev</code></td><td class="num">0,0672</td><td class="num">0,0204</td></tr>
+<tr><td><code>Aggregate_SMS_Rev</code></td><td class="num">0,0493</td><td class="num">0,0163</td></tr>
+<tr><td><code>sep_fav_a</code></td><td class="num">0,0487</td><td class="num">0,0168</td></tr>
+<tr><td><code>Aggregate_OFFNET_REV</code></td><td class="num">0,0254</td><td class="num">0,0082</td></tr>
+<tr><td><code>aug_fav_a</code></td><td class="num">0,0165</td><td class="num">0,0074</td></tr>
+<tr><td><code>Aggregate_Data_Rev</code></td><td class="num">0,0141</td><td class="num">0,0072</td></tr>
+<tr><td><code>Aggregate_complaint_count</code></td><td class="num">0,0138</td><td class="num">0,0088</td></tr>
+<tr><td><code>Aggregate_ONNET_REV</code></td><td class="num">0,0110</td><td class="num">0,0104</td></tr>
+<tr><td><code>Aggregate_Data_Vol</code></td><td class="num">0,0023</td><td class="num">0,0110</td></tr>
+<tr><td><code>Aggregate_Calls</code></td><td class="num">0,0019</td><td class="num">0,0112</td></tr>
+<tr><td><code>sep_user_type</code></td><td class="num">0,0008</td><td class="num">0,0053</td></tr>
+<tr><td><code>network_age</code></td><td class="num">0,0007</td><td class="num">0,0098</td></tr>
+<tr><td><code>aug_user_type</code></td><td class="num">−0,0062</td><td class="num">0,0059</td></tr>
+</tbody></table></div>
+<p>Ba cột quan trọng nhất là tổng doanh thu (giảm 0,067), doanh thu SMS (0,049) và <code>sep_fav_a</code> (0,049). Kết quả này khớp với EDA: <a href="#sato-eda-c09876ec-26">mục 7</a> cho thấy hai nhóm khác nhau rõ về doanh thu, với SMS là cột duy nhất Churned cao hơn Active; còn 75,82% khách có <code>sep_fav_a = ptcl</code> là Churned so với 35,13% ở nhóm ufone.</p>
+<p>Số cuộc gọi khác biệt rõ giữa hai nhóm ở EDA nhưng importance gần 0. Một khả năng là cột này tương quan với doanh thu (Pearson 0,532), nên khi bị xáo trộn, mô hình vẫn lấy được thông tin tương tự từ cột khác. Permutation importance đo phần đóng góp <em>riêng</em> của một cột khi các cột khác còn nguyên, nên thường đánh giá thấp các cột chứa thông tin trùng lặp. Các cột có độ lệch lớn hơn mức giảm (dung lượng dữ liệu, số cuộc gọi, <code>network_age</code>, loại dịch vụ) không khác 0 một cách đáng tin cậy.</p>
+<div class="interpretation"><p><strong>Kết luận: các cột số về mức sử dụng mang phần lớn thông tin.</strong> Cột phân loại có tín hiệu, chủ yếu ở <code>sep_fav_a</code>, nhưng thêm vào cột số thì gần như không tăng điểm.</p></div>
+
+<h3 id="sato-mh-tinh-chinh">10.5. Tinh chỉnh siêu tham số và chọn mô hình</h3>
+<p>Hai mô hình mạnh nhất được tinh chỉnh bằng <code>GridSearchCV</code> trên train, dùng cùng 5 fold và Macro-F1. Sau đó cả bản mặc định và bản tinh chỉnh được so trên validation; mô hình có Macro-F1 validation cao nhất được chọn. Tập test chưa được dùng ở bước này.</p>
+<p class="table-caption">Bảng 23: Lưới tham số và kết quả GridSearchCV</p>
+<div class="table-scroll"><table><thead><tr><th>Mô hình</th><th>Lưới tham số</th><th>Tốt nhất</th><th class="num">CV F1</th></tr></thead><tbody>
+<tr><td>Logistic Regression</td><td>C ∈ {0,01; 0,03; 0,1; 0,3; 1; 3; 10}</td><td>C = 0,1</td><td class="num">0,726</td></tr>
+<tr><td>Random Forest</td><td><code>max_depth</code> ∈ {4, 8, None}, <code>min_samples_leaf</code> ∈ {1, 5, 15}</td><td>depth 8, leaf 5</td><td class="num">0,725</td></tr>
+</tbody></table></div>
+<p class="table-caption">Bảng 24: So sánh trên validation</p>
+<div class="table-scroll"><table><thead><tr><th>Mô hình</th><th class="num">Macro-F1</th><th class="num">Recall Churned</th><th class="num">ROC-AUC</th></tr></thead><tbody>
+<tr><td><strong>Logistic Regression (mặc định)</strong></td><td class="num"><strong>0,770</strong></td><td class="num">0,733</td><td class="num">0,819</td></tr>
+<tr><td>Logistic Regression (tinh chỉnh)</td><td class="num">0,767</td><td class="num">0,740</td><td class="num">0,818</td></tr>
+<tr><td>Random Forest (mặc định)</td><td class="num">0,760</td><td class="num">0,727</td><td class="num"><strong>0,840</strong></td></tr>
+<tr><td>Random Forest (tinh chỉnh)</td><td class="num">0,740</td><td class="num">0,707</td><td class="num">0,830</td></tr>
+</tbody></table></div>
+<p>Tinh chỉnh tăng Macro-F1 trong CV rất ít với Logistic Regression (0,725 lên 0,726) và nhiều hơn một chút với Random Forest (0,710 lên 0,725). Trên validation, bản tinh chỉnh lại không tốt hơn: Logistic Regression 0,767 so với 0,770, Random Forest 0,740 so với 0,760. Như vậy, phần cải thiện trong CV chủ yếu nằm trong mức dao động giữa các fold.</p>
+<div class="interpretation"><p><strong>Mô hình được chọn: Logistic Regression với tham số mặc định (C = 1)</strong>, có Macro-F1 validation cao nhất (0,770). Các mô hình rất sát nhau, nhưng Logistic Regression còn có lợi thế là đơn giản và dễ giải thích.</p></div>
+</div>
+
+<div class="notebook-markdown report-added"><h2 id="sato-test">11. Đánh giá trên tập test</h2>
+<h3 id="sato-test-ket-qua">11.1. Kết quả của mô hình cuối</h3>
+<p>Mô hình được chọn được huấn luyện lại trên train + validation (1.700 hồ sơ), rồi đánh giá một lần trên 300 hồ sơ test. Khoảng tin cậy 95% của Macro-F1 được ước lượng bằng bootstrap: lấy mẫu có hoàn lại 300 hồ sơ test 2.000 lần và lấy phân vị 2,5% và 97,5%.</p>
+<p class="table-caption">Bảng 25: Kết quả trên tập test</p>
+<div class="table-scroll"><table><thead><tr><th>Mô hình</th><th class="num">Macro-F1</th><th class="num">Recall Churned</th><th class="num">ROC-AUC</th></tr></thead><tbody>
+<tr><td>Dummy</td><td class="num">0,333</td><td class="num">0,000</td><td class="num">0,500</td></tr>
+<tr><td><strong>Logistic Regression (mặc định)</strong></td><td class="num"><strong>0,753</strong></td><td class="num"><strong>0,707</strong></td><td class="num"><strong>0,820</strong></td></tr>
+</tbody></table></div>
+<p class="table-caption">Bảng 26: Classification report trên test</p>
+<div class="table-scroll"><table><thead><tr><th>Lớp</th><th class="num">Precision</th><th class="num">Recall</th><th class="num">F1</th><th class="num">Số hồ sơ</th></tr></thead><tbody>
+<tr><td>Active</td><td class="num">0,732</td><td class="num">0,800</td><td class="num">0,764</td><td class="num">150</td></tr>
+<tr><td>Churned</td><td class="num">0,779</td><td class="num">0,707</td><td class="num">0,741</td><td class="num">150</td></tr>
+<tr><td>Accuracy</td><td class="num"></td><td class="num"></td><td class="num">0,753</td><td class="num">300</td></tr>
+<tr class="total"><td>Macro avg</td><td class="num">0,756</td><td class="num">0,753</td><td class="num">0,753</td><td class="num">300</td></tr>
+</tbody></table></div>
+<figure class="chart report-figure fig-small"><a href="assets/tabular_sato/report/fig18-confusion-matrix.png" target="_blank" rel="noopener noreferrer"><img alt="Confusion matrix của mô hình cuối trên test" loading="lazy" src="assets/tabular_sato/report/fig18-confusion-matrix.png"/></a><figcaption>Hình 18: Confusion matrix của mô hình cuối trên test</figcaption></figure>
+<p>Trên test, mô hình đạt Macro-F1 0,753, accuracy 75,3% và ROC-AUC 0,820, so với Dummy chỉ đạt Macro-F1 0,333. Kết quả gần với validation (0,770) và CV (0,725), nên không có dấu hiệu quá khớp rõ. Khoảng tin cậy 95% là <strong>0,702–0,800</strong>, khá rộng vì test chỉ có 300 hồ sơ; mọi chênh lệch giữa các mô hình nhỏ hơn mức này không thể phân biệt được trên test.</p>
+<p>Confusion matrix cho thấy mô hình phát hiện 106/150 khách Churned (recall 70,7%), bỏ sót 44 và báo nhầm 30 khách Active. Precision Churned (0,779) cao hơn recall Churned (0,707): khi mô hình báo Churned thì thường đúng, nhưng còn bỏ sót gần 30% khách rời dịch vụ.</p>
+
+<h3 id="sato-test-loi">11.2. Phân tích lỗi: khách nào bị đoán sai?</h3>
+<p>Hồ sơ test được chia thành bốn nhóm theo nhãn thật và dự đoán. Với mỗi nhóm, báo cáo so sánh trung vị của các cột sử dụng chính, xác suất Churned do mô hình trả về, và tỷ lệ hồ sơ có <code>sep_fav_a = ufone</code>.</p>
+<p class="table-caption">Bảng 27: Trung vị đặc trưng theo nhóm đúng/sai trên test</p>
+<div class="table-scroll"><table><thead><tr><th>Nhóm</th><th class="num">Số hồ sơ</th><th class="num">Tổng doanh thu</th><th class="num">Cuộc gọi</th><th class="num">Dung lượng</th><th class="num">Xác suất Churned</th><th class="num">% ufone</th></tr></thead><tbody>
+<tr><td>Churned, đoán đúng</td><td class="num">106</td><td class="num">186,06</td><td class="num">22,5</td><td class="num">6.096</td><td class="num">0,79</td><td class="num">28,3</td></tr>
+<tr><td>Churned, bị bỏ sót</td><td class="num">44</td><td class="num">1.048,01</td><td class="num">196,5</td><td class="num">783.677</td><td class="num">0,35</td><td class="num">81,8</td></tr>
+<tr><td>Active, đoán đúng</td><td class="num">120</td><td class="num">1.087,22</td><td class="num">245,0</td><td class="num">867.849</td><td class="num">0,25</td><td class="num">95,8</td></tr>
+<tr><td>Active, báo nhầm</td><td class="num">30</td><td class="num">408,44</td><td class="num">54,0</td><td class="num">37.584</td><td class="num">0,62</td><td class="num">30,0</td></tr>
+</tbody></table></div>
+<figure class="chart report-figure"><a href="assets/tabular_sato/report/fig19-error-groups.png" target="_blank" rel="noopener noreferrer"><img alt="Tổng doanh thu và số cuộc gọi (thang log1p) theo bốn nhóm đúng/sai trên test" loading="lazy" src="assets/tabular_sato/report/fig19-error-groups.png"/></a><figcaption>Hình 19: Tổng doanh thu và số cuộc gọi (thang log1p) theo bốn nhóm đúng/sai trên test</figcaption></figure>
+<p>44 khách Churned bị bỏ sót có mức sử dụng rất giống khách Active: doanh thu trung vị 1.048 (Active đoán đúng là 1.087, Churned đoán đúng chỉ 186) và 196,5 cuộc gọi (so với 245 và 22,5). 81,8% trong số họ có <code>sep_fav_a = ufone</code>, gần với nhóm Active (95,8%) hơn là nhóm Churned đoán đúng (28,3%). Xác suất Churned trung vị của nhóm này chỉ 0,35, tức mô hình khá “tự tin” rằng họ là Active. Ngược lại, 30 khách Active bị báo nhầm có doanh thu thấp hơn (408) và gọi ít hơn (54 cuộc), giống hồ sơ của khách Churned điển hình.</p>
+<div class="interpretation"><p><strong>Kết luận: mô hình chủ yếu nhận ra kiểu “dùng ít thì dễ rời”.</strong> Lỗi không ngẫu nhiên mà tập trung ở những hồ sơ ngược với kiểu này: khách vẫn dùng nhiều trước khi rời dịch vụ, và khách dùng ít nhưng vẫn ở lại. Với 13 cột tổng gộp hiện có, hai nhóm này khó tách được vì chúng giống nhóm đối diện ở gần như mọi thuộc tính quan trọng.</p></div>
+</div>
+
+<div class="notebook-markdown report-added"><h2 id="sato-tong-ket">12. Tổng kết và hướng mở rộng</h2>
+<h3 id="sato-tk-ket-luan">12.1. Kết luận cho ba nội dung đánh giá</h3>
+<p class="table-caption">Bảng 28: Tóm tắt ba nội dung đánh giá (Macro-F1, 5-fold CV trên train)</p>
+<div class="table-scroll"><table><thead><tr><th>Nội dung</th><th>Kết luận</th><th>Số liệu đối chiếu</th></tr></thead><tbody>
+<tr><td>Mô hình phức tạp có tốt hơn Logistic Regression?</td><td>Không</td><td>Logistic Regression 0,725; SVM 0,713; Random Forest 0,710; Gradient Boosting 0,706</td></tr>
+<tr><td>Bước tiền xử lý nào ảnh hưởng nhiều?</td><td>Chuẩn hóa, với kNN và SVM</td><td>kNN 0,614 → 0,684; SVM 0,542 → 0,706; điền thiếu và log1p chênh ≤ 0,009</td></tr>
+<tr><td>Nhóm thuộc tính nào mang thông tin?</td><td>Cột số về mức sử dụng</td><td>Chỉ cột số 0,718; chỉ cột phân loại 0,666; đủ cột 0,725</td></tr>
+</tbody></table></div>
+<div class="interpretation"><p><strong>Kết quả cuối trên test:</strong> Logistic Regression mặc định đạt Macro-F1 0,753 (khoảng tin cậy 95%: 0,702–0,800), recall Churned 0,707 và ROC-AUC 0,820.</p></div>
+<h3 id="sato-tk-han-che">12.2. Hạn chế</h3>
+<ul>
+<li>Dữ liệu chỉ có 2.000 hồ sơ và đã được cân bằng 50/50, nên precision và tỷ lệ báo nhầm trên thực tế (khi Churned chiếm tỷ lệ nhỏ) sẽ khác với kết quả ở đây.</li>
+<li>Đơn vị của một số cột, ý nghĩa mã <code>"0"</code> và thời điểm ghi nhãn chưa được nguồn mô tả đầy đủ, nên chưa thể khẳng định mô hình dự báo được việc rời dịch vụ trong tương lai.</li>
+<li>Mô hình bỏ sót khoảng 29% khách Churned, chủ yếu là khách vẫn dùng nhiều.</li>
+<li>Test chỉ có 300 hồ sơ, khoảng tin cậy của Macro-F1 rộng khoảng ±0,05.</li>
+</ul>
+<h3 id="sato-tk-mo-rong">12.3. Hướng mở rộng</h3>
+<ul>
+<li>Thu thập dữ liệu theo từng tháng để tạo đặc trưng về <em>mức thay đổi</em> sử dụng (ví dụ doanh thu tháng 9 so với tháng 8), vốn có thể giúp phát hiện khách dùng nhiều nhưng đang giảm dần.</li>
+<li>Điều chỉnh ngưỡng dự đoán theo chi phí bỏ sót và chi phí báo nhầm, thay vì cố định ở 0,5.</li>
+<li>Kiểm tra lại trên dữ liệu có tỷ lệ Churned thực tế.</li>
+</ul>
+</div>
+
+<div class="notebook-markdown report-added"><h2 id="sato-moi-truong">13. Môi trường và khả năng tái lập</h2>
+<p>Mọi bước ngẫu nhiên (chia tập, fold CV, Random Forest, permutation importance, bootstrap) dùng <code>SEED = 42</code>. Index của train, validation và test được lưu ra <code>train_ids.csv</code>, <code>validation_ids.csv</code>, <code>test_ids.csv</code> trong thư mục <code>outputs/tabular_sato_eda</code>, cùng với bảng thống kê cột số và bảng ô thiếu. Phiên bản thư viện khác có thể làm kết quả lệch nhẹ.</p>
+<p class="table-caption">Bảng 29: Phiên bản môi trường chạy notebook</p>
+<div class="table-scroll"><table><thead><tr><th>Thành phần</th><th>Phiên bản</th></tr></thead><tbody>
+<tr><td>Python</td><td>3.13.18</td></tr>
+<tr><td>pandas</td><td>2.2.3</td></tr>
+<tr><td>numpy</td><td>2.4.6</td></tr>
+<tr><td>scikit-learn</td><td>1.6.1</td></tr>
+<tr><td>matplotlib</td><td>3.10.0</td></tr>
+<tr><td>seaborn</td><td>0.13.2</td></tr>
+</tbody></table></div>
+</div>
+
+<div class="notebook-markdown report-added"><h2 id="sato-tai-lieu">Tài liệu tham khảo</h2>
+<ol class="references">
+<li>Mahreen, “South Asian Churn dataset (SATO 2015),” Kaggle dataset. [Online]. Available: <a href="https://www.kaggle.com/datasets/mahreen/sato2015" rel="noopener noreferrer" target="_blank">https://www.kaggle.com/datasets/mahreen/sato2015</a></li>
+<li>F. Pedregosa, G. Varoquaux, A. Gramfort, V. Michel, B. Thirion, O. Grisel, M. Blondel, P. Prettenhofer, R. Weiss, V. Dubourg, J. Vanderplas, A. Passos, D. Cournapeau, M. Brucher, M. Perrot, and É. Duchesnay, “Scikit-learn: Machine learning in Python,” <em>Journal of Machine Learning Research</em>, vol. 12, pp. 2825–2830, 2011.</li>
+<li>L. Breiman, “Random forests,” <em>Machine Learning</em>, vol. 45, no. 1, pp. 5–32, 2001. doi: <a href="https://doi.org/10.1023/A:1010933404324" rel="noopener noreferrer" target="_blank">10.1023/A:1010933404324</a>.</li>
+</ol>
+</div>
+</div>
 </main><script>
 (() => {
  const root=document.documentElement;
